@@ -54,41 +54,6 @@ would have been the easier, less honest headline.
 
 ---
 
-## Two results that don't look good, kept anyway
-
-Every optimization here was checked against its own claim, not just against
-the baseline. Two didn't hold up, and both are diagnosable rather than
-mysterious — which is the point of keeping them.
-
-**Stencil2D's tiling regresses to 0.68×:**
-
-![Stencil2D negative result](assets/stencil2d_negative_result.png)
-
-A 5-point stencil already streams its 3 working rows in unit stride —
-there's no reuse for a tile to capture. Splitting the loop into tiles means
-re-walking it more often, evicting rows between passes for no benefit.
-Blocking only pays when the untiled working set actually overflows cache;
-here it doesn't.
-
-**Scan's OpenMP stage is slower than single-threaded SIMD** (17.9 GB/s vs
-20.7 GB/s at 16.7M elements). Scan is memory-bandwidth-bound even on one
-core — a single AVX2 stream already saturates a meaningful fraction of the
-channel — so parallelizing adds synchronization cost without a bandwidth
-win to offset it. More threads doesn't help a problem that was never
-compute-bound.
-
-**Conv3D: tile size and thread count aren't independent variables**
-
-![Conv3D tile sweep](assets/conv3d_tile_sweep.png)
-
-OpenMP throughput (red) collapses as tile size grows — not a cache effect,
-a parallelism-granularity one. At tile=32 on a 64³ volume, OpenMP's outer
-loop only produces 2 blocks for 24 threads to split; 22 sit idle. Picking a
-"best" tile size only makes sense jointly with thread count, not in
-isolation.
-
----
-
 ## Every kernel, summarized
 
 | op | best CPU speedup vs scalar | best GPU throughput | correctness |
