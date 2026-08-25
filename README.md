@@ -19,12 +19,12 @@ across two different machines.
 
 | implementation | points found | matches reference |
 |---|---|---|
-| CPU serial (reference) | 11,608 | — |
-| CPU OpenMP | 11,608 | ✅ exact |
-| CUDA naive | 11,608 | ✅ exact |
-| CUDA optimized split | 11,608 | ✅ exact |
-| CUDA Unified Memory | 11,608 | ✅ exact |
-| CUDA Thrust | 11,608 | ✅ exact |
+| CPU serial (reference) | 11,608 |
+| CPU OpenMP | 11,608 |
+| CUDA naive | 11,608 | 
+| CUDA optimized split | 11,608 |
+| CUDA Unified Memory | 11,608 |
+| CUDA Thrust | 11,608 |
 
 Not "the counts match" — the actual 11,608-point sets are byte-identical
 across every implementation, on both CPU and GPU. That's the strongest claim
@@ -56,16 +56,16 @@ would have been the easier, less honest headline.
 
 ## Every kernel, summarized
 
-| op | best CPU speedup vs scalar | best GPU throughput | correctness |
+| op | best CPU speedup vs scalar | best GPU throughput |
 |---|---|---|---|
-| gemm | **572×** (AVX2+FMA+OpenMP) | 697 GFLOP/s (A40) | ✅ |
-| conv2d | 16× | 2139 GFLOP/s (A40) | ✅ |
-| transpose | 20× | 91 GB/s (A40) | ✅ |
-| attention | 10× | 84 GFLOP/s (A40, online-softmax) | ✅ |
-| stencil3d | 6.7× | verified 32³–96³ (A40) | ✅ |
-| conv3d | 3.4× | 1623 GFLOP/s (A40) | ✅ |
-| stencil2d | 1.4× | — | ✅ |
-| scan | 1.09× (SIMD > OpenMP here) | verified, 1 size only | ✅ |
+| gemm | **572×** (AVX2+FMA+OpenMP) | 697 GFLOP/s (A40) |
+| conv2d | 16× | 2139 GFLOP/s (A40) |
+| transpose | 20× | 91 GB/s (A40) |
+| attention | 10× | 84 GFLOP/s (A40, online-softmax) |
+| stencil3d | 6.7× | verified 32³–96³ (A40) |
+| conv3d | 3.4× | 1623 GFLOP/s (A40) |
+| stencil2d | 1.4× | — |
+| scan | 1.09× (SIMD > OpenMP here) | verified, 1 size only |
 
 140/140 CPU correctness checks passed. Every GPU kernel checked against a
 CPU reference per run.
