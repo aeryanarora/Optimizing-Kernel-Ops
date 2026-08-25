@@ -1,0 +1,302 @@
+op,size,stage,variant,median_ms,metric,metric_unit,speedup,correct,threads
+stencil2d,512,1-baseline,naive i-j,3.0589,10.2038,GFLOP/s,1.0000,yes,24
+stencil2d,512,2-cpu-opt,LICM + row pointers,3.4005,9.1786,GFLOP/s,0.8995,yes,24
+stencil2d,512,2-cpu-opt,LICM + j-blocked,3.6367,8.5825,GFLOP/s,0.8411,yes,24
+stencil2d,512,3-simd,AVX2 4-wide,1.6240,19.2196,GFLOP/s,1.8836,yes,24
+stencil2d,512,4-openmp,AVX2 + OpenMP,0.6474,48.2116,GFLOP/s,4.7249,yes,24
+stencil2d,1024,1-baseline,naive i-j,12.9029,9.7139,GFLOP/s,1.0000,yes,24
+stencil2d,1024,2-cpu-opt,LICM + row pointers,14.1229,8.8748,GFLOP/s,0.9136,yes,24
+stencil2d,1024,2-cpu-opt,LICM + j-blocked,16.0588,7.8050,GFLOP/s,0.8035,yes,24
+stencil2d,1024,3-simd,AVX2 4-wide,7.4923,16.7289,GFLOP/s,1.7222,yes,24
+stencil2d,1024,4-openmp,AVX2 + OpenMP,2.4024,52.1724,GFLOP/s,5.3709,yes,24
+stencil2d,2048,1-baseline,naive i-j,73.4395,6.8401,GFLOP/s,1.0000,yes,24
+stencil2d,2048,2-cpu-opt,LICM + row pointers,73.0837,6.8734,GFLOP/s,1.0049,yes,24
+stencil2d,2048,2-cpu-opt,LICM + j-blocked,106.9292,4.6978,GFLOP/s,0.6868,yes,24
+stencil2d,2048,3-simd,AVX2 4-wide,64.7821,7.7542,GFLOP/s,1.1336,yes,24
+stencil2d,2048,4-openmp,AVX2 + OpenMP,37.1521,13.5210,GFLOP/s,1.9767,yes,24
+stencil2d,4096,1-baseline,naive i-j,336.2260,5.9820,GFLOP/s,1.0000,yes,24
+stencil2d,4096,2-cpu-opt,LICM + row pointers,331.9470,6.0591,GFLOP/s,1.0129,yes,24
+stencil2d,4096,2-cpu-opt,LICM + j-blocked,478.3724,4.2045,GFLOP/s,0.7029,yes,24
+stencil2d,4096,3-simd,AVX2 4-wide,307.2881,6.5453,GFLOP/s,1.0942,yes,24
+stencil2d,4096,4-openmp,AVX2 + OpenMP,246.9638,8.1441,GFLOP/s,1.3614,yes,24
+stencil3d,32,1-baseline,naive i-j-k,0.4297,10.0534,GFLOP/s,1.0000,yes,24
+stencil3d,32,2-cpu-opt,LICM + ij-tiled,0.4548,9.4982,GFLOP/s,0.9448,yes,24
+stencil3d,32,3-simd,AVX2 4-wide,0.2455,17.5963,GFLOP/s,1.7503,yes,24
+stencil3d,32,4-openmp,AVX2 + collapse(2),0.3802,11.3624,GFLOP/s,1.1302,yes,24
+stencil3d,48,1-baseline,naive i-j-k,1.5498,10.0489,GFLOP/s,1.0000,yes,24
+stencil3d,48,2-cpu-opt,LICM + ij-tiled,1.6240,9.5900,GFLOP/s,0.9543,yes,24
+stencil3d,48,3-simd,AVX2 4-wide,0.8690,17.9213,GFLOP/s,1.7834,yes,24
+stencil3d,48,4-openmp,AVX2 + collapse(2),0.5632,27.6539,GFLOP/s,2.7519,yes,24
+stencil3d,64,1-baseline,naive i-j-k,3.9357,9.6889,GFLOP/s,1.0000,yes,24
+stencil3d,64,2-cpu-opt,LICM + ij-tiled,3.9942,9.5470,GFLOP/s,0.9854,yes,24
+stencil3d,64,3-simd,AVX2 4-wide,2.0533,18.5709,GFLOP/s,1.9167,yes,24
+stencil3d,64,4-openmp,AVX2 + collapse(2),0.7552,50.4904,GFLOP/s,5.2111,yes,24
+stencil3d,96,1-baseline,naive i-j-k,13.5655,9.7964,GFLOP/s,1.0000,yes,24
+stencil3d,96,2-cpu-opt,LICM + ij-tiled,14.7607,9.0032,GFLOP/s,0.9190,yes,24
+stencil3d,96,3-simd,AVX2 4-wide,7.7056,17.2464,GFLOP/s,1.7605,yes,24
+stencil3d,96,4-openmp,AVX2 + collapse(2),2.3876,55.6609,GFLOP/s,5.6818,yes,24
+conv2d,8,1-baseline,naive 4-nested-loop,1.4223,13.2188,GFLOP/s,1.0000,yes,24
+conv2d,8,2-cpu-opt,2D output-tiled,1.6376,11.4804,GFLOP/s,0.8685,yes,24
+conv2d,8,3-simd,tiled + AVX2 (4x uint64),0.7754,24.2470,GFLOP/s,1.8343,yes,24
+conv2d,8,4-openmp,tiled + AVX2 + OpenMP,0.2405,78.1783,GFLOP/s,5.9142,yes,24
+conv2d,16,1-baseline,naive 4-nested-loop,1.4697,12.7926,GFLOP/s,1.0000,yes,24
+conv2d,16,2-cpu-opt,2D output-tiled,1.5827,11.8788,GFLOP/s,0.9286,yes,24
+conv2d,16,3-simd,tiled + AVX2 (4x uint64),0.7019,26.7853,GFLOP/s,2.0938,yes,24
+conv2d,16,4-openmp,tiled + AVX2 + OpenMP,0.2700,69.6323,GFLOP/s,5.4432,yes,24
+conv2d,32,1-baseline,naive 4-nested-loop,1.4403,13.0534,GFLOP/s,1.0000,yes,24
+conv2d,32,2-cpu-opt,2D output-tiled,1.4510,12.9571,GFLOP/s,0.9926,yes,24
+conv2d,32,3-simd,tiled + AVX2 (4x uint64),0.6583,28.5584,GFLOP/s,2.1878,yes,24
+conv2d,32,4-openmp,tiled + AVX2 + OpenMP,0.3001,62.6484,GFLOP/s,4.7994,yes,24
+conv2d,64,1-baseline,naive 4-nested-loop,1.4447,13.0134,GFLOP/s,1.0000,yes,24
+conv2d,64,2-cpu-opt,2D output-tiled,1.3770,13.6538,GFLOP/s,1.0492,yes,24
+conv2d,64,3-simd,tiled + AVX2 (4x uint64),0.6441,29.1896,GFLOP/s,2.2430,yes,24
+conv2d,64,4-openmp,tiled + AVX2 + OpenMP,0.3065,61.3340,GFLOP/s,4.7131,yes,24
+conv3d,4,1-baseline,naive 6-nested-loop,1.1905,10.8103,GFLOP/s,1.0000,yes,24
+conv3d,4,2-cpu-opt,3D output-tiled,1.6942,7.5963,GFLOP/s,0.7027,yes,24
+conv3d,4,3-simd,tiled + AVX2 (4x uint64),0.6806,18.9083,GFLOP/s,1.7491,yes,24
+conv3d,4,4-openmp,tiled + AVX2 + OpenMP,0.1210,106.3955,GFLOP/s,9.8421,yes,24
+conv3d,8,1-baseline,naive 6-nested-loop,1.1683,11.0156,GFLOP/s,1.0000,yes,24
+conv3d,8,2-cpu-opt,3D output-tiled,1.3288,9.6855,GFLOP/s,0.8793,yes,24
+conv3d,8,3-simd,tiled + AVX2 (4x uint64),0.5739,22.4252,GFLOP/s,2.0358,yes,24
+conv3d,8,4-openmp,tiled + AVX2 + OpenMP,0.1826,70.4695,GFLOP/s,6.3973,yes,24
+conv3d,16,1-baseline,naive 6-nested-loop,1.1894,10.8206,GFLOP/s,1.0000,yes,24
+conv3d,16,2-cpu-opt,3D output-tiled,1.1853,10.8576,GFLOP/s,1.0034,yes,24
+conv3d,16,3-simd,tiled + AVX2 (4x uint64),0.5417,23.7574,GFLOP/s,2.1956,yes,24
+conv3d,16,4-openmp,tiled + AVX2 + OpenMP,0.2970,43.3359,GFLOP/s,4.0049,yes,24
+conv3d,32,1-baseline,naive 6-nested-loop,1.1378,11.3109,GFLOP/s,1.0000,yes,24
+conv3d,32,2-cpu-opt,3D output-tiled,1.1543,11.1495,GFLOP/s,0.9857,yes,24
+conv3d,32,3-simd,tiled + AVX2 (4x uint64),0.5314,24.2169,GFLOP/s,2.1410,yes,24
+conv3d,32,4-openmp,tiled + AVX2 + OpenMP,0.4058,31.7108,GFLOP/s,2.8036,yes,24
+scan,65536,1-baseline,naive carry chain,0.0129,40.6016,GB/s,1.0000,yes,24
+scan,65536,2-cpu-opt,4-way unrolled,0.0143,36.6251,GB/s,0.9021,yes,24
+scan,65536,3-simd,SSE4 tree-scan (4-wide),0.0112,47.0087,GB/s,1.1578,yes,24
+scan,65536,3-simd,AVX2 tree-scan (8-wide),0.0161,32.5624,GB/s,0.8020,yes,24
+scan,65536,4-openmp,AVX2 3-phase parallel,0.0305,17.1971,GB/s,0.4236,yes,24
+scan,1048576,1-baseline,naive carry chain,0.2292,36.6021,GB/s,1.0000,yes,24
+scan,1048576,2-cpu-opt,4-way unrolled,0.2289,36.6468,GB/s,1.0012,yes,24
+scan,1048576,3-simd,SSE4 tree-scan (4-wide),0.1669,50.2625,GB/s,1.3732,yes,24
+scan,1048576,3-simd,AVX2 tree-scan (8-wide),0.2571,32.6223,GB/s,0.8913,yes,24
+scan,1048576,4-openmp,AVX2 3-phase parallel,0.0652,128.7564,GB/s,3.5177,yes,24
+scan,4194304,1-baseline,naive carry chain,1.2142,27.6361,GB/s,1.0000,yes,24
+scan,4194304,2-cpu-opt,4-way unrolled,1.1497,29.1851,GB/s,1.0560,yes,24
+scan,4194304,3-simd,SSE4 tree-scan (4-wide),0.9927,33.7998,GB/s,1.2230,yes,24
+scan,4194304,3-simd,AVX2 tree-scan (8-wide),1.0950,30.6439,GB/s,1.1088,yes,24
+scan,4194304,4-openmp,AVX2 3-phase parallel,0.2475,135.5899,GB/s,4.9063,yes,24
+scan,16777216,1-baseline,naive carry chain,7.0419,19.0598,GB/s,1.0000,yes,24
+scan,16777216,2-cpu-opt,4-way unrolled,6.8514,19.5899,GB/s,1.0278,yes,24
+scan,16777216,3-simd,SSE4 tree-scan (4-wide),6.5460,20.5039,GB/s,1.0758,yes,24
+scan,16777216,3-simd,AVX2 tree-scan (8-wide),6.5725,20.4210,GB/s,1.0714,yes,24
+scan,16777216,4-openmp,AVX2 3-phase parallel,8.2789,16.2120,GB/s,0.8506,yes,24
+gemm,256,1-baseline,naive i-j-k,7.7501,4.3296,GFLOP/s,1.0000,yes,24
+gemm,256,2-cpu-opt,reordered i-k-j,0.6902,48.6142,GFLOP/s,11.2284,yes,24
+gemm,256,2-cpu-opt,cache blocked,0.7611,44.0865,GFLOP/s,10.1827,yes,24
+gemm,256,3-simd,packed AVX2+FMA 6x16,0.3870,86.6939,GFLOP/s,20.0237,yes,24
+gemm,256,4-openmp,packed AVX2 + OpenMP,0.1263,265.7377,GFLOP/s,61.3776,yes,24
+gemm,512,1-baseline,naive i-j-k,60.6966,4.4226,GFLOP/s,1.0000,yes,24
+gemm,512,2-cpu-opt,reordered i-k-j,5.4460,49.2900,GFLOP/s,11.1451,yes,24
+gemm,512,2-cpu-opt,cache blocked,5.9906,44.8094,GFLOP/s,10.1320,yes,24
+gemm,512,3-simd,packed AVX2+FMA 6x16,3.0831,87.0665,GFLOP/s,19.6868,yes,24
+gemm,512,4-openmp,packed AVX2 + OpenMP,0.5187,517.5358,GFLOP/s,117.0214,yes,24
+gemm,1024,1-baseline,naive i-j-k,2557.7679,0.8396,GFLOP/s,1.0000,yes,24
+gemm,1024,2-cpu-opt,reordered i-k-j,63.1500,34.0061,GFLOP/s,40.5031,yes,24
+gemm,1024,2-cpu-opt,cache blocked,48.8187,43.9890,GFLOP/s,52.3932,yes,24
+gemm,1024,3-simd,packed AVX2+FMA 6x16,26.0935,82.2995,GFLOP/s,98.0231,yes,24
+gemm,1024,4-openmp,packed AVX2 + OpenMP,3.7350,574.9680,GFLOP/s,684.8176,yes,24
+gemm,1536,1-baseline,naive i-j-k,7494.5378,0.9671,GFLOP/s,1.0000,yes,24
+gemm,1536,2-cpu-opt,reordered i-k-j,212.7758,34.0629,GFLOP/s,35.2227,yes,24
+gemm,1536,2-cpu-opt,cache blocked,173.3891,41.8005,GFLOP/s,43.2238,yes,24
+gemm,1536,3-simd,packed AVX2+FMA 6x16,89.5520,80.9335,GFLOP/s,83.6892,yes,24
+gemm,1536,4-openmp,packed AVX2 + OpenMP,13.0252,556.4429,GFLOP/s,575.3894,yes,24
+transpose,1024,1-baseline,naive (strided store),3.3483,2.5054,GB/s,1.0000,yes,24
+transpose,1024,2-cpu-opt,cache blocked 32x32,2.4674,3.3998,GB/s,1.3570,yes,24
+transpose,1024,3-simd,AVX2 8x8 in-register,0.4011,20.9132,GB/s,8.3474,yes,24
+transpose,1024,4-openmp,AVX2 8x8 + OpenMP,0.2260,37.1235,GB/s,14.8176,yes,24
+transpose,2048,1-baseline,naive (strided store),13.2191,2.5383,GB/s,1.0000,yes,24
+transpose,2048,2-cpu-opt,cache blocked 32x32,9.6643,3.4720,GB/s,1.3678,yes,24
+transpose,2048,3-simd,AVX2 8x8 in-register,1.7598,19.0668,GB/s,7.5115,yes,24
+transpose,2048,4-openmp,AVX2 8x8 + OpenMP,0.6414,52.3163,GB/s,20.6105,yes,24
+transpose,4096,1-baseline,naive (strided store),206.4788,0.6500,GB/s,1.0000,yes,24
+transpose,4096,2-cpu-opt,cache blocked 32x32,54.6068,2.4579,GB/s,3.7812,yes,24
+transpose,4096,3-simd,AVX2 8x8 in-register,16.5151,8.1270,GB/s,12.5024,yes,24
+transpose,4096,4-openmp,AVX2 8x8 + OpenMP,11.1561,12.0309,GB/s,18.5082,yes,24
+transpose,8192,1-baseline,naive (strided store),945.6696,0.5677,GB/s,1.0000,yes,24
+transpose,8192,2-cpu-opt,cache blocked 32x32,234.3774,2.2906,GB/s,4.0348,yes,24
+transpose,8192,3-simd,AVX2 8x8 in-register,73.0310,7.3513,GB/s,12.9489,yes,24
+transpose,8192,4-openmp,AVX2 8x8 + OpenMP,48.5654,11.0546,GB/s,19.4721,yes,24
+attention,128,1-baseline,unfused (full S x S),0.5609,7.4774,GFLOP/s,1.0000,yes,24
+attention,128,2-cpu-opt,fused row-blocked,0.5802,7.2286,GFLOP/s,0.9667,yes,24
+attention,128,3-simd,fused + AVX2/FMA,0.3811,11.0045,GFLOP/s,1.4717,yes,24
+attention,128,4-openmp,fused + AVX2 + OpenMP,0.1271,32.9977,GFLOP/s,4.4130,yes,24
+attention,256,1-baseline,unfused (full S x S),2.7363,6.1314,GFLOP/s,1.0000,yes,24
+attention,256,2-cpu-opt,fused row-blocked,2.7728,6.0506,GFLOP/s,0.9868,yes,24
+attention,256,3-simd,fused + AVX2/FMA,1.9871,8.4430,GFLOP/s,1.3770,yes,24
+attention,256,4-openmp,fused + AVX2 + OpenMP,0.3972,42.2403,GFLOP/s,6.8891,yes,24
+attention,512,1-baseline,unfused (full S x S),11.0555,6.0702,GFLOP/s,1.0000,yes,24
+attention,512,2-cpu-opt,fused row-blocked,11.1316,6.0287,GFLOP/s,0.9932,yes,24
+attention,512,3-simd,fused + AVX2/FMA,8.0581,8.3281,GFLOP/s,1.3720,yes,24
+attention,512,4-openmp,fused + AVX2 + OpenMP,2.2770,29.4723,GFLOP/s,4.8553,yes,24
+attention,1024,1-baseline,unfused (full S x S),43.8094,6.1274,GFLOP/s,1.0000,yes,24
+attention,1024,2-cpu-opt,fused row-blocked,44.2049,6.0725,GFLOP/s,0.9911,yes,24
+attention,1024,3-simd,fused + AVX2/FMA,32.1335,8.3538,GFLOP/s,1.3634,yes,24
+attention,1024,4-openmp,fused + AVX2 + OpenMP,4.3911,61.1323,GFLOP/s,9.9769,yes,24
+gemm,256,1-baseline,naive i-j-k,7.6763,4.3712,GFLOP/s,1.0000,yes,24
+gemm,256,2-cpu-opt,reordered i-k-j,0.6873,48.8185,GFLOP/s,11.1682,yes,24
+gemm,256,2-cpu-opt,cache blocked,0.7597,44.1699,GFLOP/s,10.1048,yes,24
+gemm,256,3-simd,packed AVX2+FMA 6x16,0.3845,87.2700,GFLOP/s,19.9648,yes,24
+gemm,256,4-openmp,packed AVX2 + OpenMP,0.1186,282.9377,GFLOP/s,64.7278,yes,24
+gemm,512,1-baseline,naive i-j-k,60.6457,4.4263,GFLOP/s,1.0000,yes,24
+gemm,512,2-cpu-opt,reordered i-k-j,5.4372,49.3699,GFLOP/s,11.1538,yes,24
+gemm,512,2-cpu-opt,cache blocked,5.8781,45.6668,GFLOP/s,10.3172,yes,24
+gemm,512,3-simd,packed AVX2+FMA 6x16,3.0935,86.7752,GFLOP/s,19.6045,yes,24
+gemm,512,4-openmp,packed AVX2 + OpenMP,0.5577,481.3673,GFLOP/s,108.7518,yes,24
+gemm,1024,1-baseline,naive i-j-k,2516.1920,0.8535,GFLOP/s,1.0000,yes,24
+gemm,1024,2-cpu-opt,reordered i-k-j,63.0690,34.0497,GFLOP/s,39.8958,yes,24
+gemm,1024,2-cpu-opt,cache blocked,48.8776,43.9360,GFLOP/s,51.4795,yes,24
+gemm,1024,3-simd,packed AVX2+FMA 6x16,26.2521,81.8024,GFLOP/s,95.8473,yes,24
+gemm,1024,4-openmp,packed AVX2 + OpenMP,3.7783,568.3698,GFLOP/s,665.9551,yes,24
+gemm,1536,1-baseline,naive i-j-k,7446.4820,0.9733,GFLOP/s,1.0000,yes,24
+gemm,1536,2-cpu-opt,reordered i-k-j,215.3560,33.6548,GFLOP/s,34.5775,yes,24
+gemm,1536,2-cpu-opt,cache blocked,173.5534,41.7610,GFLOP/s,42.9060,yes,24
+gemm,1536,3-simd,packed AVX2+FMA 6x16,89.2234,81.2315,GFLOP/s,83.4588,yes,24
+gemm,1536,4-openmp,packed AVX2 + OpenMP,13.3883,541.3514,GFLOP/s,556.1946,yes,24
+gemm,2048,1-baseline,naive i-j-k,20478.0033,0.8389,GFLOP/s,1.0000,yes,24
+gemm,2048,2-cpu-opt,reordered i-k-j,568.0379,30.2442,GFLOP/s,36.0504,yes,24
+gemm,2048,2-cpu-opt,cache blocked,438.6134,39.1686,GFLOP/s,46.6881,yes,24
+gemm,2048,3-simd,packed AVX2+FMA 6x16,216.3180,79.4195,GFLOP/s,94.6662,yes,24
+gemm,2048,4-openmp,packed AVX2 + OpenMP,34.9231,491.9339,GFLOP/s,586.3737,yes,24
+stencil3d,32,1-baseline,naive i-j-k,0.4277,10.0994,GFLOP/s,1.0000,yes,24
+stencil3d,32,2-cpu-opt,LICM + ij-tiled,0.4467,9.6717,GFLOP/s,0.9577,yes,24
+stencil3d,32,3-simd,AVX2 4-wide,0.2467,17.5137,GFLOP/s,1.7341,yes,24
+stencil3d,32,4-openmp,AVX2 + collapse(2),0.3691,11.7050,GFLOP/s,1.1590,yes,24
+stencil3d,48,1-baseline,naive i-j-k,1.6917,9.2057,GFLOP/s,1.0000,yes,24
+stencil3d,48,2-cpu-opt,LICM + ij-tiled,1.6660,9.3480,GFLOP/s,1.0155,yes,24
+stencil3d,48,3-simd,AVX2 4-wide,0.8725,17.8502,GFLOP/s,1.9390,yes,24
+stencil3d,48,4-openmp,AVX2 + collapse(2),0.6177,25.2111,GFLOP/s,2.7386,yes,24
+stencil3d,64,1-baseline,naive i-j-k,4.0174,9.4919,GFLOP/s,1.0000,yes,24
+stencil3d,64,2-cpu-opt,LICM + ij-tiled,4.1412,9.2081,GFLOP/s,0.9701,yes,24
+stencil3d,64,3-simd,AVX2 4-wide,2.0720,18.4041,GFLOP/s,1.9389,yes,24
+stencil3d,64,4-openmp,AVX2 + collapse(2),0.7487,50.9329,GFLOP/s,5.3660,yes,24
+stencil3d,96,1-baseline,naive i-j-k,13.5737,9.7905,GFLOP/s,1.0000,yes,24
+stencil3d,96,2-cpu-opt,LICM + ij-tiled,14.7769,8.9933,GFLOP/s,0.9186,yes,24
+stencil3d,96,3-simd,AVX2 4-wide,7.7951,17.0483,GFLOP/s,1.7413,yes,24
+stencil3d,96,4-openmp,AVX2 + collapse(2),2.3769,55.9098,GFLOP/s,5.7106,yes,24
+stencil3d,128,1-baseline,naive i-j-k,36.1606,8.8511,GFLOP/s,1.0000,yes,24
+stencil3d,128,2-cpu-opt,LICM + ij-tiled,38.2448,8.3687,GFLOP/s,0.9455,yes,24
+stencil3d,128,3-simd,AVX2 4-wide,27.5609,11.6128,GFLOP/s,1.3120,yes,24
+stencil3d,128,4-openmp,AVX2 + collapse(2),6.4503,49.6191,GFLOP/s,5.6060,yes,24
+attention,128,1-baseline,unfused (full S x S),0.6073,6.9070,GFLOP/s,1.0000,yes,24
+attention,128,2-cpu-opt,fused row-blocked,0.6402,6.5519,GFLOP/s,0.9486,yes,24
+attention,128,3-simd,fused + AVX2/FMA,0.4222,9.9344,GFLOP/s,1.4383,yes,24
+attention,128,4-openmp,fused + AVX2 + OpenMP,0.1257,33.3700,GFLOP/s,4.8314,yes,24
+attention,256,1-baseline,unfused (full S x S),2.8319,5.9243,GFLOP/s,1.0000,yes,24
+attention,256,2-cpu-opt,fused row-blocked,2.7735,6.0492,GFLOP/s,1.0211,yes,24
+attention,256,3-simd,fused + AVX2/FMA,1.9847,8.4531,GFLOP/s,1.4268,yes,24
+attention,256,4-openmp,fused + AVX2 + OpenMP,0.6031,27.8174,GFLOP/s,4.6954,yes,24
+attention,512,1-baseline,unfused (full S x S),11.0412,6.0781,GFLOP/s,1.0000,yes,24
+attention,512,2-cpu-opt,fused row-blocked,11.1056,6.0428,GFLOP/s,0.9942,yes,24
+attention,512,3-simd,fused + AVX2/FMA,8.0678,8.3181,GFLOP/s,1.3685,yes,24
+attention,512,4-openmp,fused + AVX2 + OpenMP,2.1331,31.4602,GFLOP/s,5.1760,yes,24
+attention,1024,1-baseline,unfused (full S x S),43.8008,6.1286,GFLOP/s,1.0000,yes,24
+attention,1024,2-cpu-opt,fused row-blocked,44.1849,6.0753,GFLOP/s,0.9913,yes,24
+attention,1024,3-simd,fused + AVX2/FMA,32.1110,8.3596,GFLOP/s,1.3640,yes,24
+attention,1024,4-openmp,fused + AVX2 + OpenMP,4.2151,63.6850,GFLOP/s,10.3915,yes,24
+attention,2048,1-baseline,unfused (full S x S),175.6548,6.1128,GFLOP/s,1.0000,yes,24
+attention,2048,2-cpu-opt,fused row-blocked,178.0194,6.0316,GFLOP/s,0.9867,yes,24
+attention,2048,3-simd,fused + AVX2/FMA,129.3220,8.3029,GFLOP/s,1.3583,yes,24
+attention,2048,4-openmp,fused + AVX2 + OpenMP,23.2914,46.1004,GFLOP/s,7.5416,yes,24
+conv2d,8,1-baseline,naive 4-nested-loop,1.3399,14.0319,GFLOP/s,1.0000,yes,24
+conv2d,8,2-cpu-opt,2D output-tiled,1.6596,11.3287,GFLOP/s,0.8074,yes,24
+conv2d,8,3-simd,tiled + AVX2 (4x uint64),0.8203,22.9194,GFLOP/s,1.6334,yes,24
+conv2d,8,4-openmp,tiled + AVX2 + OpenMP,0.4045,46.4750,GFLOP/s,3.3121,yes,24
+conv2d,16,1-baseline,naive 4-nested-loop,1.3724,13.6994,GFLOP/s,1.0000,yes,24
+conv2d,16,2-cpu-opt,2D output-tiled,1.5257,12.3224,GFLOP/s,0.8995,yes,24
+conv2d,16,3-simd,tiled + AVX2 (4x uint64),0.7135,26.3515,GFLOP/s,1.9235,yes,24
+conv2d,16,4-openmp,tiled + AVX2 + OpenMP,0.3846,48.8893,GFLOP/s,3.5687,yes,24
+conv2d,32,1-baseline,naive 4-nested-loop,1.3847,13.5777,GFLOP/s,1.0000,yes,24
+conv2d,32,2-cpu-opt,2D output-tiled,1.4611,12.8677,GFLOP/s,0.9477,yes,24
+conv2d,32,3-simd,tiled + AVX2 (4x uint64),0.6763,27.7983,GFLOP/s,2.0474,yes,24
+conv2d,32,4-openmp,tiled + AVX2 + OpenMP,0.3438,54.6885,GFLOP/s,4.0278,yes,24
+conv2d,64,1-baseline,naive 4-nested-loop,1.3790,13.6340,GFLOP/s,1.0000,yes,24
+conv2d,64,2-cpu-opt,2D output-tiled,1.4096,13.3379,GFLOP/s,0.9783,yes,24
+conv2d,64,3-simd,tiled + AVX2 (4x uint64),0.6529,28.7956,GFLOP/s,2.1120,yes,24
+conv2d,64,4-openmp,tiled + AVX2 + OpenMP,0.3831,49.0724,GFLOP/s,3.5993,yes,24
+conv2d,8,1-baseline,naive 4-nested-loop,1.3240,14.2002,GFLOP/s,1.0000,yes,24
+conv2d,8,2-cpu-opt,2D output-tiled,1.6375,11.4813,GFLOP/s,0.8085,yes,24
+conv2d,8,3-simd,tiled + AVX2 (4x uint64),0.7750,24.2585,GFLOP/s,1.7083,yes,24
+conv2d,8,4-openmp,tiled + AVX2 + OpenMP,0.4040,46.5415,GFLOP/s,3.2775,yes,24
+conv2d,16,1-baseline,naive 4-nested-loop,1.3860,13.5647,GFLOP/s,1.0000,yes,24
+conv2d,16,2-cpu-opt,2D output-tiled,1.5484,12.1417,GFLOP/s,0.8951,yes,24
+conv2d,16,3-simd,tiled + AVX2 (4x uint64),0.7025,26.7639,GFLOP/s,1.9731,yes,24
+conv2d,16,4-openmp,tiled + AVX2 + OpenMP,0.3817,49.2540,GFLOP/s,3.6311,yes,24
+conv2d,32,1-baseline,naive 4-nested-loop,1.4162,13.2756,GFLOP/s,1.0000,yes,24
+conv2d,32,2-cpu-opt,2D output-tiled,1.4407,13.0497,GFLOP/s,0.9830,yes,24
+conv2d,32,3-simd,tiled + AVX2 (4x uint64),0.6666,28.2051,GFLOP/s,2.1246,yes,24
+conv2d,32,4-openmp,tiled + AVX2 + OpenMP,0.3299,56.9928,GFLOP/s,4.2930,yes,24
+conv2d,64,1-baseline,naive 4-nested-loop,1.4842,12.6669,GFLOP/s,1.0000,yes,24
+conv2d,64,2-cpu-opt,2D output-tiled,1.3763,13.6605,GFLOP/s,1.0784,yes,24
+conv2d,64,3-simd,tiled + AVX2 (4x uint64),0.6531,28.7877,GFLOP/s,2.2727,yes,24
+conv2d,64,4-openmp,tiled + AVX2 + OpenMP,0.4285,43.8715,GFLOP/s,3.4635,yes,24
+conv2d,8,1-baseline,naive 4-nested-loop,1.3376,14.0551,GFLOP/s,1.0000,yes,24
+conv2d,8,2-cpu-opt,2D output-tiled,1.6537,11.3688,GFLOP/s,0.8089,yes,24
+conv2d,8,3-simd,tiled + AVX2 (4x uint64),0.8232,22.8399,GFLOP/s,1.6250,yes,24
+conv2d,8,4-openmp,tiled + AVX2 + OpenMP,0.2984,62.9966,GFLOP/s,4.4821,yes,24
+conv2d,16,1-baseline,naive 4-nested-loop,1.4566,12.9069,GFLOP/s,1.0000,yes,24
+conv2d,16,2-cpu-opt,2D output-tiled,1.5275,12.3082,GFLOP/s,0.9536,yes,24
+conv2d,16,3-simd,tiled + AVX2 (4x uint64),0.7143,26.3202,GFLOP/s,2.0392,yes,24
+conv2d,16,4-openmp,tiled + AVX2 + OpenMP,0.3635,51.7282,GFLOP/s,4.0078,yes,24
+conv2d,32,1-baseline,naive 4-nested-loop,1.4250,13.1937,GFLOP/s,1.0000,yes,24
+conv2d,32,2-cpu-opt,2D output-tiled,1.4226,13.2154,GFLOP/s,1.0016,yes,24
+conv2d,32,3-simd,tiled + AVX2 (4x uint64),0.6723,27.9636,GFLOP/s,2.1195,yes,24
+conv2d,32,4-openmp,tiled + AVX2 + OpenMP,0.4341,43.3123,GFLOP/s,3.2828,yes,24
+conv2d,64,1-baseline,naive 4-nested-loop,1.3619,13.8048,GFLOP/s,1.0000,yes,24
+conv2d,64,2-cpu-opt,2D output-tiled,1.3766,13.6575,GFLOP/s,0.9893,yes,24
+conv2d,64,3-simd,tiled + AVX2 (4x uint64),0.6570,28.6144,GFLOP/s,2.0728,yes,24
+conv2d,64,4-openmp,tiled + AVX2 + OpenMP,0.3628,51.8156,GFLOP/s,3.7535,yes,24
+conv3d,4,1-baseline,naive 6-nested-loop,1.0974,11.7273,GFLOP/s,1.0000,yes,24
+conv3d,4,2-cpu-opt,3D output-tiled,1.5993,8.0471,GFLOP/s,0.6862,yes,24
+conv3d,4,3-simd,tiled + AVX2 (4x uint64),0.6686,19.2485,GFLOP/s,1.6413,yes,24
+conv3d,4,4-openmp,tiled + AVX2 + OpenMP,0.4663,27.6001,GFLOP/s,2.3535,yes,24
+conv3d,8,1-baseline,naive 6-nested-loop,1.1754,10.9490,GFLOP/s,1.0000,yes,24
+conv3d,8,2-cpu-opt,3D output-tiled,1.3564,9.4883,GFLOP/s,0.8666,yes,24
+conv3d,8,3-simd,tiled + AVX2 (4x uint64),0.5742,22.4131,GFLOP/s,2.0470,yes,24
+conv3d,8,4-openmp,tiled + AVX2 + OpenMP,0.4821,26.6932,GFLOP/s,2.4380,yes,24
+conv3d,16,1-baseline,naive 6-nested-loop,1.1711,10.9894,GFLOP/s,1.0000,yes,24
+conv3d,16,2-cpu-opt,3D output-tiled,1.1842,10.8681,GFLOP/s,0.9890,yes,24
+conv3d,16,3-simd,tiled + AVX2 (4x uint64),0.5475,23.5077,GFLOP/s,2.1391,yes,24
+conv3d,16,4-openmp,tiled + AVX2 + OpenMP,0.4839,26.5966,GFLOP/s,2.4202,yes,24
+conv3d,32,1-baseline,naive 6-nested-loop,1.1164,11.5280,GFLOP/s,1.0000,yes,24
+conv3d,32,2-cpu-opt,3D output-tiled,1.1534,11.1581,GFLOP/s,0.9679,yes,24
+conv3d,32,3-simd,tiled + AVX2 (4x uint64),0.5418,23.7517,GFLOP/s,2.0604,yes,24
+conv3d,32,4-openmp,tiled + AVX2 + OpenMP,0.4778,26.9374,GFLOP/s,2.3367,yes,24
+conv3d,4,1-baseline,naive 6-nested-loop,1.1031,11.6669,GFLOP/s,1.0000,yes,24
+conv3d,4,2-cpu-opt,3D output-tiled,1.5950,8.0688,GFLOP/s,0.6916,yes,24
+conv3d,4,3-simd,tiled + AVX2 (4x uint64),0.6709,19.1836,GFLOP/s,1.6443,yes,24
+conv3d,4,4-openmp,tiled + AVX2 + OpenMP,0.4014,32.0606,GFLOP/s,2.7480,yes,24
+conv3d,8,1-baseline,naive 6-nested-loop,1.1955,10.7651,GFLOP/s,1.0000,yes,24
+conv3d,8,2-cpu-opt,3D output-tiled,1.3291,9.6827,GFLOP/s,0.8995,yes,24
+conv3d,8,3-simd,tiled + AVX2 (4x uint64),0.5700,22.5772,GFLOP/s,2.0973,yes,24
+conv3d,8,4-openmp,tiled + AVX2 + OpenMP,0.4301,29.9209,GFLOP/s,2.7794,yes,24
+conv3d,16,1-baseline,naive 6-nested-loop,1.2073,10.6596,GFLOP/s,1.0000,yes,24
+conv3d,16,2-cpu-opt,3D output-tiled,1.1855,10.8562,GFLOP/s,1.0184,yes,24
+conv3d,16,3-simd,tiled + AVX2 (4x uint64),0.5374,23.9488,GFLOP/s,2.2467,yes,24
+conv3d,16,4-openmp,tiled + AVX2 + OpenMP,0.5612,22.9333,GFLOP/s,2.1514,yes,24
+conv3d,32,1-baseline,naive 6-nested-loop,1.1462,11.2284,GFLOP/s,1.0000,yes,24
+conv3d,32,2-cpu-opt,3D output-tiled,1.1289,11.4006,GFLOP/s,1.0153,yes,24
+conv3d,32,3-simd,tiled + AVX2 (4x uint64),0.5300,24.2840,GFLOP/s,2.1627,yes,24
+conv3d,32,4-openmp,tiled + AVX2 + OpenMP,0.4223,30.4736,GFLOP/s,2.7140,yes,24
+conv3d,4,1-baseline,naive 6-nested-loop,1.1069,11.6264,GFLOP/s,1.0000,yes,24
+conv3d,4,2-cpu-opt,3D output-tiled,1.5918,8.0851,GFLOP/s,0.6954,yes,24
+conv3d,4,3-simd,tiled + AVX2 (4x uint64),0.6718,19.1582,GFLOP/s,1.6478,yes,24
+conv3d,4,4-openmp,tiled + AVX2 + OpenMP,0.2620,49.1227,GFLOP/s,4.2251,yes,24
+conv3d,8,1-baseline,naive 6-nested-loop,1.1850,10.8608,GFLOP/s,1.0000,yes,24
+conv3d,8,2-cpu-opt,3D output-tiled,1.3276,9.6938,GFLOP/s,0.8926,yes,24
+conv3d,8,3-simd,tiled + AVX2 (4x uint64),0.5799,22.1915,GFLOP/s,2.0433,yes,24
+conv3d,8,4-openmp,tiled + AVX2 + OpenMP,0.4434,29.0247,GFLOP/s,2.6724,yes,24
+conv3d,16,1-baseline,naive 6-nested-loop,1.1423,11.2667,GFLOP/s,1.0000,yes,24
+conv3d,16,2-cpu-opt,3D output-tiled,1.1842,10.8681,GFLOP/s,0.9646,yes,24
+conv3d,16,3-simd,tiled + AVX2 (4x uint64),0.5438,23.6650,GFLOP/s,2.1004,yes,24
+conv3d,16,4-openmp,tiled + AVX2 + OpenMP,0.5250,24.5143,GFLOP/s,2.1758,yes,24
+conv3d,32,1-baseline,naive 6-nested-loop,1.1853,10.8579,GFLOP/s,1.0000,yes,24
+conv3d,32,2-cpu-opt,3D output-tiled,1.1296,11.3928,GFLOP/s,1.0493,yes,24
+conv3d,32,3-simd,tiled + AVX2 (4x uint64),0.5357,24.0257,GFLOP/s,2.2127,yes,24
+conv3d,32,4-openmp,tiled + AVX2 + OpenMP,0.8077,15.9346,GFLOP/s,1.4676,yes,24

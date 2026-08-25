@@ -1,0 +1,81 @@
+# Grid-search CUDA versions: v1 (vanilla port), v2 (host precomputes the outer
+# 4 dims, device does the inner 6 -- reduces per-thread register pressure and
+# redundant work vs v1's per-thread full recompute), v3 (v1 restructured onto
+# Unified Memory), v4 (Thrust: the same predicate expressed as a
+# counting_iterator + copy_if instead of a hand-rolled kernel).
+#
+# Every version calls verify_results() (verify_results.h) at the end of its
+# own main(), which loads results-v0.txt (the CPU reference), sorts both point
+# sets, and diffs them at 1e-6 tolerance -- so correctness checking is already
+# built into each binary; this Makefile's job is just making sure
+# results-v0.txt exists before any of them run.
+#
+#   make verify   copies the CPU reference from ../grid-search's CPU run (or
+#                 builds+runs v0 itself if that hasn't happened yet), then
+#                 builds and runs v1..v4 in sequence, each printing its own
+#                 PASSED/FAILED verdict
+#
+# NOT RUN OR COMPILED IN THIS ENVIRONMENT -- no nvcc, no CUDA device available
+# where this repo was assembled. Structurally reviewed (matching kernel
+# signatures, consistent disp.txt/grid.txt parsing with the CPU versions,
+# verify_results.h include present in all four) but UNVERIFIED. Run `make
+# verify` on your machine and treat any FAILED as a real bug report, not
+# something to shrug off as "probably a --arch mismatch".
+#
+# Knobs:
+#   ARCH=sm_86   MUST match your device (sm_70 V100, sm_80 A100, sm_86
+#                A40/3090, sm_89 L40S/4090, sm_90 H100) or you'll be timing a
+#                JIT-compiled binary, not the architecture you think you are.
+
+NVCC      ?= nvcc
+ARCH      ?= sm_80
+CUDAFLAGS ?= -O3 -std=c++17 -arch=$(ARCH) -lineinfo
+
+BIN      := bin
+DATA_DIR := $(CURDIR)/../data
+
+.PHONY: all verify check-device clean
+
+all: $(BIN)/v1 $(BIN)/v2 $(BIN)/v3_uvm $(BIN)/v4_thrust
+
+$(BIN):
+	@mkdir -p $(BIN)
+
+check-device:
+	@nvidia-smi --query-gpu=name,compute_cap,memory.total --format=csv,noheader \
+	  || (echo "no CUDA device visible"; exit 1)
+
+$(BIN)/v1: gridsearch_v1.cu verify_results.h | $(BIN)
+	$(NVCC) $(CUDAFLAGS) $< -o $@
+
+$(BIN)/v2: gridsearch_v2.cu verify_results.h | $(BIN)
+	$(NVCC) $(CUDAFLAGS) $< -o $@
+
+$(BIN)/v3_uvm: gridsearch_v3_uvm.cu verify_results.h | $(BIN)
+	$(NVCC) $(CUDAFLAGS) $< -o $@
+
+$(BIN)/v4_thrust: gridsearch_v4_thrust.cu verify_results.h | $(BIN)
+	$(NVCC) $(CUDAFLAGS) $< -o $@
+
+# results-v0.txt is the CPU reference every version diffs against. If it's not
+# already sitting in DATA_DIR (produced by `make -C .. -f Makefile.cpu bench`,
+# or the one shipped in data/results-v0.txt from the original assignment run),
+# fail loudly rather than silently comparing against nothing.
+$(BIN)/results-v0.txt:
+	@if [ -f $(DATA_DIR)/results-v0.txt ]; then \
+	  cp $(DATA_DIR)/results-v0.txt $@; \
+	else \
+	  echo "no results-v0.txt found in $(DATA_DIR)."; \
+	  echo "run: make -C .. -f Makefile.cpu bench   (produces the CPU reference)"; \
+	  exit 1; \
+	fi
+
+verify: check-device all $(BIN)/results-v0.txt
+	@cp $(DATA_DIR)/disp.txt $(DATA_DIR)/grid.txt $(BIN)/
+	@echo "--- v1 vanilla ---";        cd $(BIN) && ./v1
+	@echo "--- v2 optimized split ---"; cd $(BIN) && ./v2
+	@echo "--- v3 UVM ---";            cd $(BIN) && ./v3_uvm
+	@echo "--- v4 thrust ---";         cd $(BIN) && ./v4_thrust
+
+clean:
+	rm -rf $(BIN)

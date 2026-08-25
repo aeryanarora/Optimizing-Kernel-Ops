@@ -1,0 +1,97 @@
+# Grid-search CPU versions: v0 (C baseline), v1 (C++ rewrite, serial), v2
+# (C++ + OpenMP). Same 10-dimensional constrained grid search, same input
+# format (data/disp.txt, data/grid.txt), each writes its own results-vN.txt so
+# all three can be run from the same directory without clobbering each other.
+#
+# THE FULL SEARCH SPACE IS NOT SOMETHING TO RUN HERE: with the shipped
+# data/grid.txt (13 steps per dimension, 10 dimensions), the space is 13^10 ~=
+# 137 BILLION combinations. The 11608-line data/results-v0.txt in this repo is
+# a snapshot from wherever this was originally run; reproducing it needs
+# hours on a real workstation, not something to kick off as a sanity check.
+#
+#   make verify   builds all three, runs them on a small synthetic grid/disp
+#                 pair (10 dims x 3 steps = 59049 combos, <0.1s), and checks
+#                 v0/v1/v2 report the IDENTICAL set of result points -- this
+#                 verifies the search logic and (for v2) that OpenMP isn't
+#                 dropping or duplicating points under contention, without
+#                 needing to run the real-scale search
+#   make bench    builds and runs all three against the real data/ files.
+#                 NOT run in this environment -- see the space-size warning
+#                 above. Expect this to take a long time; consider redirecting
+#                 output and checking on it later.
+#
+# A REAL BUG WAS FOUND AND FIXED IN v0 DURING MIGRATION: gridsearch_v0_baseline.c
+# uses CLOCK_MONOTONIC_RAW, which on glibc is only declared under a feature-test
+# macro (_GNU_SOURCE / _POSIX_C_SOURCE >= 199309 doesn't cover the _RAW variant,
+# only _GNU_SOURCE does). It does not compile with a bare `-std=c17` on Linux;
+# this Makefile adds -D_GNU_SOURCE so it builds portably. This does not affect
+# correctness of the search itself, only whether the file compiles at all.
+
+CC       ?= gcc
+CXX      ?= g++
+CFLAGS   ?= -O3 -std=c17 -D_GNU_SOURCE -Wall
+CXXFLAGS ?= -O3 -std=c++17 -Wall
+LDLIBS_C   := -lm
+LDLIBS_OMP := -fopenmp
+
+BIN      := bin
+DATA_DIR := $(CURDIR)/data
+VERIFY_DIR := $(CURDIR)/verify_data
+
+.PHONY: all verify bench clean
+
+all: $(BIN)/v0_baseline $(BIN)/v1_serial $(BIN)/v2_openmp
+
+$(BIN):
+	@mkdir -p $(BIN)
+
+$(BIN)/v0_baseline: cpu/gridsearch_v0_baseline.c | $(BIN)
+	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS_C)
+
+$(BIN)/v1_serial: cpu/gridsearch_v1_serial.cpp | $(BIN)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BIN)/v2_openmp: cpu/gridsearch_v2_openmp.cpp | $(BIN)
+	$(CXX) $(CXXFLAGS) $(LDLIBS_OMP) $< -o $@
+
+# Small synthetic grid: 10 dims x [0,3] step 1 (S=3 each) = 3^10 = 59049
+# combos, with loose disp.txt constraints so a meaningful fraction pass. Kept
+# separate from data/ so it never gets confused with the real assignment
+# input, and regenerated fresh every run so there's no stale state to trust.
+$(VERIFY_DIR)/grid.txt $(VERIFY_DIR)/disp.txt:
+	@mkdir -p $(VERIFY_DIR)
+	@python3 -c "\
+open('$(VERIFY_DIR)/grid.txt','w').write(('0.0\t3.0\t1.0\n')*10); \
+row = '\t'.join(['1.0000']*10 + ['15.0000','50.0000']); \
+open('$(VERIFY_DIR)/disp.txt','w').write((row+'\n')*10)"
+
+verify: all $(VERIFY_DIR)/grid.txt $(VERIFY_DIR)/disp.txt
+	@cp $(VERIFY_DIR)/grid.txt $(VERIFY_DIR)/disp.txt $(BIN)/
+	@cd $(BIN) && ./v0_baseline > /dev/null && ./v1_serial > /dev/null && ./v2_openmp > /dev/null
+	@cd $(BIN) && python3 -c "\
+def load(fn): \
+    pts = []; \
+    f = open(fn); \
+    [pts.append(tuple(round(float(x),4) for x in line.split())) for line in f]; \
+    return set(pts); \
+v0, v1, v2 = load('results-v0.txt'), load('results-v1.txt'), load('results-v2.txt'); \
+print('v0:', len(v0), 'v1:', len(v1), 'v2:', len(v2)); \
+ok = (v0 == v1 == v2); \
+print('verify: PASSED (all three report identical point sets)' if ok else 'verify: FAILED (point sets differ)'); \
+exit(0 if ok else 1)"
+
+# Real-scale run against the shipped assignment data. Each version writes its
+# own results-vN.txt so they can all live in DATA_DIR at once; v1/v2 don't
+# depend on v0's output, but the CUDA Makefile's self-verification does, so
+# running v0 here first is what makes `make -f Makefile.cuda verify` possible.
+bench: all
+	@cp $(DATA_DIR)/disp.txt $(DATA_DIR)/grid.txt $(BIN)/
+	@echo "WARNING: full space is ~137 billion combinations with the shipped"
+	@echo "grid.txt -- this can take a long time. Ctrl-C is safe; results-vN.txt"
+	@echo "is written incrementally as points are found."
+	cd $(BIN) && ./v0_baseline
+	cd $(BIN) && ./v1_serial
+	cd $(BIN) && ./v2_openmp
+
+clean:
+	rm -rf $(BIN) $(VERIFY_DIR)

@@ -1,0 +1,551 @@
+=================================================
+            Trace Event Information              
+=================================================
+  Total records                     :      21805
+  Locked Load/Store Operations      :       3272
+  Load Operations                   :      10767
+  Loads - uncacheable               :          0
+  Loads - IO                        :          0
+  Loads - Miss                      :          0
+  Loads - no mapping                :          1
+  Load Fill Buffer Hit              :       3255
+  Load L1D hit                      :       4616
+  Load L2D hit                      :         11
+  Load LLC hit                      :       2852
+  Load Local HITM                   :       1506
+  Load Remote HITM                  :          0
+  Load Remote HIT                   :          0
+  Load Local DRAM                   :         32
+  Load Remote DRAM                  :          0
+  Load MESI State Exclusive         :          0
+  Load MESI State Shared            :         32
+  Load LLC Misses                   :         32
+  Load access blocked by data       :          0
+  Load access blocked by address    :          0
+  Load HIT Local Peer               :          0
+  Load HIT Remote Peer              :          0
+  LLC Misses to Local DRAM          :      100.0%
+  LLC Misses to Remote DRAM         :        0.0%
+  LLC Misses to Remote cache (HIT)  :        0.0%
+  LLC Misses to Remote cache (HITM) :        0.0%
+  Store Operations                  :      11038
+  Store - uncacheable               :          0
+  Store - no mapping                :          2
+  Store L1D Hit                     :      10797
+  Store L1D Miss                    :        239
+  Store No available memory level   :          0
+  No Page Map Rejects               :       9164
+  Unable to parse data source       :          0
+
+=================================================
+    Global Shared Cache Line Event Information   
+=================================================
+  Total Shared Cache Lines          :         83
+  Load HITs on shared lines         :       7192
+  Fill Buffer Hits on shared lines  :       2249
+  L1D hits on shared lines          :       2886
+  L2D hits on shared lines          :          0
+  LLC hits on shared lines          :       2057
+  Load hits on peer cache or nodes  :          0
+  Locked Access on shared lines     :       3217
+  Blocked Access on shared lines    :          0
+  Store HITs on shared lines        :       3332
+  Store L1D hits on shared lines    :       3098
+  Store No available memory level   :          0
+  Total Merged records              :       4838
+
+=================================================
+                 c2c details                     
+=================================================
+  Events                            : cpu/mem-loads,ldlat=30/P
+                                    : cpu/mem-stores/P
+  Cachelines sort on                : Total HITMs
+  Cacheline data grouping           : offset,iaddr
+
+=================================================
+           Shared Data Cache Line Table          
+=================================================
+#
+#        ----------- Cacheline ----------      Tot  ------- Load Hitm -------    Total    Total    Total  --------- Stores --------  ----- Core Load Hit -----  - LLC Load Hit --  - RMT Load Hit --  --- Load Dram ----
+# Index             Address  Node  PA cnt     Hitm    Total  LclHitm  RmtHitm  records    Loads   Stores    L1Hit   L1Miss      N/A       FB       L1       L2    LclHit  LclHitm    RmtHit  RmtHitm       Lcl       Rmt
+# .....  ..................  ....  ......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  ........  .......  ........  .......  ........  ........
+#
+      0      0x584b9e710380     0    3657   38.25%      576      576        0     5850     4171     1679     1473      206        0     1470     1907        0       218      576         0        0         0         0
+      1  0xffff8e02c18a8440     0    1259   33.60%      506      506        0     2241     1745      496      472       24        0      303      708        0       228      506         0        0         0         0
+      2      0x584b9e710380     0       1   12.02%      181      181        0      233      233        0        0        0        0        0        0        0        52      181         0        0         0         0
+      3      0x584b9e710280     0     503    3.65%       55       55        0      724      647       77       77        0        0      389      173        0        30       55         0        0         0         0
+      4  0xffff8e02d4d85280     0      47    1.00%       15       15        0       97       26       71       71        0        0        3        8        0         0       15         0        0         0         0
+      5  0xffff8e034a8e2940     0      55    0.80%       12       12        0       92       22       70       70        0        0        3        7        0         0       12         0        0         0         0
+      6  0xffff8e02c5c5d280     0      55    0.73%       11       11        0       90       28       62       62        0        0        4       13        0         0       11         0        0         0         0
+      7  0xffff8e060c4b4c00     0       6    0.53%        8        8        0       13       11        2        2        0        0        2        1        0         0        8         0        0         0         0
+      8  0xffff8e031a0b0000     0      55    0.46%        7        7        0       95       22       73       73        0        0        5        9        0         1        7         0        0         0         0
+      9  0xffff8e03679a5280     0      61    0.46%        7        7        0       90       30       60       60        0        0        9       13        0         1        7         0        0         0         0
+     10  0xffff8e060c3b4c00     0       8    0.46%        7        7        0       13       12        1        1        0        0        2        3        0         0        7         0        0         0         0
+     11  0xffff8e02c0e25280     0       1    0.33%        5        5        0        6        6        0        0        0        0        0        0        0         1        5         0        0         0         0
+     12  0xffff8e060c535a00     0       8    0.33%        5        5        0       10        5        5        5        0        0        0        0        0         0        5         0        0         0         0
+     13  0xffff8e034a8e3280     0       3    0.27%        4        4        0        4        4        0        0        0        0        0        0        0         0        4         0        0         0         0
+     14  0xffff8e034a8e2980     0       2    0.20%        3        3        0        4        4        0        0        0        0        0        0        0         1        3         0        0         0         0
+     15  0xffff8e034a8e2bc0     0       1    0.20%        3        3        0        4        4        0        0        0        0        1        0        0         0        3         0        0         0         0
+     16  0xffff8e034a8e3140     0       1    0.20%        3        3        0        3        3        0        0        0        0        0        0        0         0        3         0        0         0         0
+     17  0xffff8e03679a5500     0       1    0.20%        3        3        0        4        4        0        0        0        0        0        0        0         1        3         0        0         0         0
+     18  0xffff8e03679a5a80     0       3    0.20%        3        3        0        4        3        1        1        0        0        0        0        0         0        3         0        0         0         0
+     19  0xffff8e060c034c00     0       7    0.20%        3        3        0        7        4        3        3        0        0        1        0        0         0        3         0        0         0         0
+     20  0xffff8e060c035600     0       1    0.20%        3        3        0        4        4        0        0        0        0        1        0        0         0        3         0        0         0         0
+     21  0xffff8e060c035a00     0       4    0.20%        3        3        0        4        4        0        0        0        0        1        0        0         0        3         0        0         0         0
+     22  0xffff8e060c134c00     0       3    0.20%        3        3        0        4        3        1        1        0        0        0        0        0         0        3         0        0         0         0
+     23  0xffff8e060c4b5a00     0       7    0.20%        3        3        0        8        4        4        4        0        0        1        0        0         0        3         0        0         0         0
+     24  0xffff8e060c535e80     0       1    0.20%        3        3        0        5        5        0        0        0        0        0        2        0         0        3         0        0         0         0
+     25  0xffff8e060c5b4c00     0       7    0.20%        3        3        0        9        7        2        2        0        0        3        1        0         0        3         0        0         0         0
+     26      0x584b9e710280     0       1    0.13%        2        2        0        2        2        0        0        0        0        0        0        0         0        2         0        0         0         0
+     27  0xffff8e02c5c5d500     0       1    0.13%        2        2        0        2        2        0        0        0        0        0        0        0         0        2         0        0         0         0
+     28  0xffff8e031a0b0280     0       1    0.13%        2        2        0        4        4        0        0        0        0        0        0        0         2        2         0        0         0         0
+     29  0xffff8e060c034c40     0       2    0.13%        2        2        0        2        2        0        0        0        0        0        0        0         0        2         0        0         0         0
+     30  0xffff8e060c3a1800     0       5    0.13%        2        2        0        6        4        2        0        2        0        0        0        0         2        2         0        0         0         0
+     31  0xffff8e060c3b4c40     0       1    0.13%        2        2        0        5        5        0        0        0        0        3        0        0         0        2         0        0         0         0
+     32  0xffff8e060c3b5600     0       3    0.13%        2        2        0        4        4        0        0        0        0        2        0        0         0        2         0        0         0         0
+     33  0xffff8e060c3b5e80     0       1    0.13%        2        2        0        2        2        0        0        0        0        0        0        0         0        2         0        0         0         0
+     34  0xffff8e060c4b5600     0       3    0.13%        2        2        0        4        4        0        0        0        0        2        0        0         0        2         0        0         0         0
+     35  0xffff8e060c534c00     0       5    0.13%        2        2        0        8        5        3        3        0        0        3        0        0         0        2         0        0         0         0
+     36  0xffff8e060c535600     0       1    0.13%        2        2        0        3        3        0        0        0        0        1        0        0         0        2         0        0         0         0
+     37  0xffffa0b1d52cbb00   N/A       0    0.13%        2        2        0       51        4       47       47        0        0        0        2        0         0        2         0        0         0         0
+     38  0xffffa0b1d52cbcc0   N/A       0    0.13%        2        2        0       38        4       34       34        0        0        1        1        0         0        2         0        0         0         0
+     39  0xffffa0b1d531bc40   N/A       0    0.13%        2        2        0       42        3       39       39        0        0        0        1        0         0        2         0        0         0         0
+
+=================================================
+      Shared Cache Line Distribution Pareto      
+=================================================
+#
+# ----- HITM -----  ------- Store Refs ------  ------- CL --------                      ---------- cycles ----------    Total       cpu                                     Shared                                 
+# RmtHitm  LclHitm   L1 Hit  L1 Miss      N/A    Off  Node  PA cnt        Code address  rmt hitm  lcl hitm      load  records       cnt                          Symbol     Object                Source:Line  Node
+# .......  .......  .......  .......  .......  .....  ....  ......  ..................  ........  ........  ........  .......  ........  ..............................  .........  .........................  ....
+#
+  ----------------------------------------------------------------------
+      0        0      576     1473      206        0      0x584b9e710380
+  ----------------------------------------------------------------------
+    0.00%    9.03%    1.09%   16.99%    0.00%    0x0     0       1      0x584b9e70c4d1         0       154        99      148         2  [.] thread_runner(void*)        prob2      thread_runner(void*)+817    0
+    0.00%   11.46%    1.90%   16.99%    0.00%    0x8     0       1      0x584b9e70c4d1         0       139       103      162         2  [.] thread_runner(void*)        prob2      thread_runner(void*)+817    0
+    0.00%    8.33%    0.81%   19.90%    0.00%   0x10     0       1      0x584b9e70c4d1         0       150       128      136         3  [.] thread_runner(void*)        prob2      thread_runner(void*)+817    0
+    0.00%    9.38%    1.36%   20.87%    0.00%   0x18     0       1      0x584b9e70c4d1         0       158       126      153         2  [.] thread_runner(void*)        prob2      thread_runner(void*)+817    0
+    0.00%    9.03%    2.04%   13.59%    0.00%   0x20     0       1      0x584b9e70c4d1         0       161       101      149         2  [.] thread_runner(void*)        prob2      thread_runner(void*)+817    0
+    0.00%    5.38%    0.07%    4.85%    0.00%   0x20     0       1      0x584b9e70c32a         0       135       102       54         8  [.] thread_runner(void*)        prob2      thread_runner(void*)+394    0
+    0.00%    1.22%    0.14%    0.00%    0.00%   0x28     0       1      0x584b9e70c4de         0       145       123      406         8  [.] thread_runner(void*)        prob2      thread_runner(void*)+830    0
+    0.00%   11.28%   42.70%    0.00%    0.00%   0x30     0       1      0x782ecc897f40         0       380       169     1440         8  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:48     0
+    0.00%   10.24%    0.00%    0.00%    0.00%   0x30     0       1      0x782ecc891294         0       188       205       90         7  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:42           0
+    0.00%    7.12%   43.04%    0.00%    0.00%   0x30     0       1      0x782ecc899aa4         0       393       136     1550         8  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:43   0
+    0.00%    6.25%    4.07%    0.00%    0.00%   0x30     0       1      0x782ecc8912a3         0       374       169      377         8  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:45           0
+    0.00%   10.24%    0.00%    0.00%    0.00%   0x38     0       1      0x782ecc897f4a         0       158       111      405         8  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:94     0
+    0.00%    0.00%    0.75%    2.43%    0.00%   0x38     0       1      0x782ecc897f5d         0         0         0       16         7  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:170    0
+    0.00%    0.69%    1.97%    4.37%    0.00%   0x3c     0       1      0x782ecc899a8c         0       146       117      367         8  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:65   0
+    0.00%    0.35%    0.07%    0.00%    0.00%   0x3c     0       1      0x782ecc897f60         0       148       120      397         8  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:172    0
+
+  ----------------------------------------------------------------------
+      1        0      506      472       24        0  0xffff8e02c18a8440
+  ----------------------------------------------------------------------
+    0.00%   48.81%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffa9c27cc2         0       149        79      325         8  [k] futex_wake                  [kernel.kallsyms]  futex_wake+146                   0
+    0.00%    3.56%   22.88%    0.00%    0.00%    0x0     0       1  0xffffffffa9c23a36         0       364       192      248         8  [k] futex_q_unlock              [kernel.kallsyms]  futex_q_unlock+22                0
+    0.00%    0.20%    1.69%    0.00%    0.00%    0x0     0       1  0xffffffffa9c23989         0       484       236       15         4  [k] __futex_unqueue             [kernel.kallsyms]  __futex_unqueue+41               0
+    0.00%    0.00%   23.94%    0.00%    0.00%    0x0     0       1  0xffffffffa9c239eb         0         0       140      321         8  [k] futex_q_lock                [kernel.kallsyms]  futex_q_lock+27                  0
+    0.00%   11.66%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac314d3         0       127        95       73         8  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    9.49%   25.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac314ab         0       408       303      290         8  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    6.72%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac314b3         0       548       390      189         8  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    5.73%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac316db         0       153       214       43         7  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    4.55%   23.09%    0.00%    0.00%    0x4     0       1  0xffffffffaac311f3         0       370       264      442         8  [k] _raw_spin_lock              [kernel.kallsyms]  _raw_spin_lock+19                0
+    0.00%    2.77%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac31584         0       185       238       27         7  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    1.38%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac31513         0       137        78        8         5  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.99%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac314ca         0       127       302       58         8  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.99%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffaac314fb         0       167       218       11         5  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.00%    0.42%    0.00%    0.00%    0x4     0       1  0xffffffffaac31329         0         0         0        2         2  [k] _raw_spin_unlock            [kernel.kallsyms]  _raw_spin_unlock+9               0
+    0.00%    0.00%    1.06%   58.33%    0.00%    0x4     0       1  0xffffffffaac314df         0         0         0       19         6  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.00%    0.42%    0.00%    0.00%    0x4     0       1  0xffffffffaac31593         0         0       110        6         6  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.00%    0.21%    0.00%    0.00%    0x4     0       1  0xffffffffaac3172c         0         0       226       23         6  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.99%    0.85%    0.00%    0.00%    0x6     0       1  0xffffffffaac3166a         0       328       223       26         6  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    1.19%    0.00%    0.00%    0.00%    0x8     0       1  0xffffffffa9c27d0d         0       135       107       88         8  [k] futex_wake                  [kernel.kallsyms]  futex_wake+221                   0
+    0.00%    0.99%    0.00%    0.00%    0.00%    0x8     0       1  0xffffffffaab8f655         0       129        63        8         5  [k] plist_add                   [kernel.kallsyms]  plist_add+37                     0
+    0.00%    0.00%    0.42%   41.67%    0.00%   0x10     0       1  0xffffffffaab8f6b3         0         0         0       12         7  [k] plist_add                   [kernel.kallsyms]  plist_add+131                    0
+
+  ----------------------------------------------------------------------
+      2        0      181        0        0        0      0x584b9e710380
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffaaba2f66         0       131        82      233         7  [k] __get_user_nocheck_4  [kernel.kallsyms]  __get_user_nocheck_4+6   0
+
+  ----------------------------------------------------------------------
+      3        0       55       77        0        0      0x584b9e710280
+  ----------------------------------------------------------------------
+    0.00%    3.64%    0.00%    0.00%    0.00%   0x20     0       1      0x782ecc891294         0       232         0        2         2  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:42           0
+    0.00%    1.82%    1.30%    0.00%    0.00%   0x20     0       1      0x782ecc8912a3         0       341       168        8         3  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:45           0
+    0.00%    0.00%   19.48%    0.00%    0.00%   0x20     0       1      0x782ecc897f40         0         0       213      101         8  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:48     0
+    0.00%    0.00%   77.92%    0.00%    0.00%   0x20     0       1      0x782ecc899aa4         0         0       234      157         8  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:43   0
+    0.00%    0.00%    1.30%    0.00%    0.00%   0x2c     0       1      0x782ecc899a8c         0         0        98       51         7  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:65   0
+    0.00%   92.73%    0.00%    0.00%    0.00%   0x30     0       1      0x782ecc897ef4         0       120        96       66         7  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:80     0
+    0.00%    1.82%    0.00%    0.00%    0.00%   0x30     0       1      0x782ecc899a74         0       160        93       51         6  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:51   0
+
+  ----------------------------------------------------------------------
+      4        0       15       71        0        0  0xffff8e02d4d85280
+  ----------------------------------------------------------------------
+    0.00%    0.00%    2.82%    0.00%    0.00%    0x0     0       1  0xffffffffaac2000f         0         0         0        2         1  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+431   0
+    0.00%    0.00%    1.41%    0.00%    0.00%    0x1     0       1  0xffffffffa9a6bc6f         0         0        51        2         1  [k] switch_fpu_return          [kernel.kallsyms]  switch_fpu_return+111           0
+    0.00%    0.00%   90.14%    0.00%    0.00%   0x10     0       1  0xffffffffaac1fec1         0         0         0       64         3  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+97    0
+    0.00%   13.33%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b7251f         0       114        40        3         2  [k] dequeue_entity             [kernel.kallsyms]  dequeue_entity+927              0
+    0.00%    6.67%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b96e53         0       108         0        1         1  [k] cpuacct_charge             [kernel.kallsyms]  cpuacct_charge+19               0
+    0.00%   13.33%    0.00%    0.00%    0.00%   0x18     0       1  0xffffffffa9b54ce4         0       122         0        2         1  [k] prepare_task_switch        [kernel.kallsyms]  prepare_task_switch+84          0
+    0.00%    0.00%    2.82%    0.00%    0.00%   0x18     0       1  0xffffffffa9c28185         0         0         0        2         1  [k] futex_wait_queue           [kernel.kallsyms]  futex_wait_queue+37             0
+    0.00%    0.00%    2.82%    0.00%    0.00%   0x28     0       1  0xffffffffa9c27b33         0         0       148        4         3  [k] futex_wake_mark            [kernel.kallsyms]  futex_wake_mark+35              0
+    0.00%   66.67%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b62481         0       106         0       10         5  [k] try_to_wake_up             [kernel.kallsyms]  try_to_wake_up+273              0
+
+  ----------------------------------------------------------------------
+      5        0       12       70        0        0  0xffff8e034a8e2940
+  ----------------------------------------------------------------------
+    0.00%    0.00%    5.71%    0.00%    0.00%    0x0     0       1  0xffffffffaac2000f         0         0        84        6         2  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+431   0
+    0.00%    0.00%    2.86%    0.00%    0.00%    0x0     0       1  0xffffffffaac27d34         0         0       135        5         1  [k] __schedule                 [kernel.kallsyms]  __schedule+292                  0
+    0.00%    0.00%    1.43%    0.00%    0.00%    0x1     0       1  0xffffffffa9a6bc6f         0         0         0        1         1  [k] switch_fpu_return          [kernel.kallsyms]  switch_fpu_return+111           0
+    0.00%    0.00%   82.86%    0.00%    0.00%   0x10     0       1  0xffffffffaac1fec1         0         0         0       58         2  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+97    0
+    0.00%   16.67%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b7251f         0       109         0        2         1  [k] dequeue_entity             [kernel.kallsyms]  dequeue_entity+927              0
+    0.00%    8.33%    0.00%    0.00%    0.00%   0x18     0       1  0xffffffffa9b54ce4         0       136         0        1         1  [k] prepare_task_switch        [kernel.kallsyms]  prepare_task_switch+84          0
+    0.00%    0.00%    2.86%    0.00%    0.00%   0x18     0       1  0xffffffffa9c28185         0         0         0        2         1  [k] futex_wait_queue           [kernel.kallsyms]  futex_wait_queue+37             0
+    0.00%    0.00%    1.43%    0.00%    0.00%   0x28     0       1  0xffffffffa9c27b33         0         0       186        2         2  [k] futex_wake_mark            [kernel.kallsyms]  futex_wake_mark+35              0
+    0.00%   75.00%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b62481         0       125         0        9         4  [k] try_to_wake_up             [kernel.kallsyms]  try_to_wake_up+273              0
+    0.00%    0.00%    2.86%    0.00%    0.00%   0x38     0       1  0xffffffffaa24b5d3         0         0         0        2         2  [k] llist_add_batch            [kernel.kallsyms]  llist_add_batch+3               0
+
+  ----------------------------------------------------------------------
+      6        0       11       62        0        0  0xffff8e02c5c5d280
+  ----------------------------------------------------------------------
+    0.00%    0.00%    1.61%    0.00%    0.00%    0x0     0       1  0xffffffffaac2000f         0         0        88        2         2  [k] syscall_exit_to_user_mode   [kernel.kallsyms]  syscall_exit_to_user_mode+431   0
+    0.00%    0.00%    4.84%    0.00%    0.00%    0x1     0       1  0xffffffffa9a6bc6f         0         0         0        3         1  [k] switch_fpu_return           [kernel.kallsyms]  switch_fpu_return+111           0
+    0.00%    0.00%   85.48%    0.00%    0.00%   0x10     0       1  0xffffffffaac1fec1         0         0         0       53         2  [k] syscall_exit_to_user_mode   [kernel.kallsyms]  syscall_exit_to_user_mode+97    0
+    0.00%   54.55%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b7251f         0       120         0        6         1  [k] dequeue_entity              [kernel.kallsyms]  dequeue_entity+927              0
+    0.00%    9.09%    0.00%    0.00%    0.00%   0x18     0       1  0xffffffffa9b54ce4         0       107         0        1         1  [k] prepare_task_switch         [kernel.kallsyms]  prepare_task_switch+84          0
+    0.00%    0.00%    1.61%    0.00%    0.00%   0x18     0       1  0xffffffffa9b62466         0         0         0        1         1  [k] try_to_wake_up              [kernel.kallsyms]  try_to_wake_up+246              0
+    0.00%    0.00%    1.61%    0.00%    0.00%   0x18     0       1  0xffffffffa9c28185         0         0         0        1         1  [k] futex_wait_queue            [kernel.kallsyms]  futex_wait_queue+37             0
+    0.00%    0.00%    1.61%    0.00%    0.00%   0x18     0       1  0xffffffffa9c281cf         0         0         0        1         1  [k] futex_wait_queue            [kernel.kallsyms]  futex_wait_queue+111            0
+    0.00%    0.00%    1.61%    0.00%    0.00%   0x28     0       1  0xffffffffa9b62a2a         0         0       367        2         2  [k] wake_up_q                   [kernel.kallsyms]  wake_up_q+90                    0
+    0.00%    0.00%    1.61%    0.00%    0.00%   0x28     0       1  0xffffffffa9c27b33         0         0       143        5         5  [k] futex_wake_mark             [kernel.kallsyms]  futex_wake_mark+35              0
+    0.00%   36.36%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b62481         0       115         0        4         4  [k] try_to_wake_up              [kernel.kallsyms]  try_to_wake_up+273              0
+
+  ----------------------------------------------------------------------
+      7        0        8        2        0        0  0xffff8e060c4b4c00
+  ----------------------------------------------------------------------
+    0.00%    0.00%  100.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac311f3         0         0       104        3         1  [k] _raw_spin_lock       [kernel.kallsyms]  _raw_spin_lock+19         0
+    0.00%   75.00%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0       184       118        8         5  [k] available_idle_cpu   [kernel.kallsyms]  available_idle_cpu+76     0
+    0.00%   25.00%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       142         0        2         2  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+217   0
+
+  ----------------------------------------------------------------------
+      8        0        7       73        0        0  0xffff8e031a0b0000
+  ----------------------------------------------------------------------
+    0.00%    0.00%    2.74%    0.00%    0.00%    0x0     0       1  0xffffffffaac2000f         0         0        56        4         2  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+431   0
+    0.00%    0.00%    1.37%    0.00%    0.00%    0x0     0       1  0xffffffffaac27d34         0         0       125        4         1  [k] __schedule                 [kernel.kallsyms]  __schedule+292                  0
+    0.00%    0.00%    2.74%    0.00%    0.00%    0x1     0       1  0xffffffffa9a6bc6f         0         0         0        2         1  [k] switch_fpu_return          [kernel.kallsyms]  switch_fpu_return+111           0
+    0.00%    0.00%   84.93%    0.00%    0.00%   0x10     0       1  0xffffffffaac1fec1         0         0         0       62         2  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+97    0
+    0.00%   28.57%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b7251f         0       112         0        2         2  [k] dequeue_entity             [kernel.kallsyms]  dequeue_entity+927              0
+    0.00%   14.29%    0.00%    0.00%    0.00%   0x18     0       1  0xffffffffa9b54ce4         0       101         0        1         1  [k] prepare_task_switch        [kernel.kallsyms]  prepare_task_switch+84          0
+    0.00%    0.00%    1.37%    0.00%    0.00%   0x18     0       1  0xffffffffa9c28185         0         0         0        1         1  [k] futex_wait_queue           [kernel.kallsyms]  futex_wait_queue+37             0
+    0.00%    0.00%    1.37%    0.00%    0.00%   0x18     0       1  0xffffffffa9c281cf         0         0         0        1         1  [k] futex_wait_queue           [kernel.kallsyms]  futex_wait_queue+111            0
+    0.00%    0.00%    1.37%    0.00%    0.00%   0x28     0       1  0xffffffffa9b62a2a         0         0       111        4         3  [k] wake_up_q                  [kernel.kallsyms]  wake_up_q+90                    0
+    0.00%    0.00%    2.74%    0.00%    0.00%   0x28     0       1  0xffffffffa9c27b33         0         0       161        3         2  [k] futex_wake_mark            [kernel.kallsyms]  futex_wake_mark+35              0
+    0.00%   57.14%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b62481         0       117       103        5         3  [k] try_to_wake_up             [kernel.kallsyms]  try_to_wake_up+273              0
+    0.00%    0.00%    1.37%    0.00%    0.00%   0x38     0       1  0xffffffffaa24b5d3         0         0         0        1         1  [k] llist_add_batch            [kernel.kallsyms]  llist_add_batch+3               0
+
+  ----------------------------------------------------------------------
+      9        0        7       60        0        0  0xffff8e03679a5280
+  ----------------------------------------------------------------------
+    0.00%    0.00%    3.33%    0.00%    0.00%    0x0     0       1  0xffffffffaac2000f         0         0        79        6         1  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+431   0
+    0.00%    0.00%    1.67%    0.00%    0.00%    0x1     0       1  0xffffffffa9a6bc6f         0         0         0        1         1  [k] switch_fpu_return          [kernel.kallsyms]  switch_fpu_return+111           0
+    0.00%    0.00%   90.00%    0.00%    0.00%   0x10     0       1  0xffffffffaac1fec1         0         0         0       54         2  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+97    0
+    0.00%   14.29%    0.00%    0.00%    0.00%   0x14     0       1  0xffffffffa9b9e856         0       107        74        4         2  [k] psi_task_switch            [kernel.kallsyms]  psi_task_switch+38              0
+    0.00%   14.29%    0.00%    0.00%    0.00%   0x18     0       1  0xffffffffa9b623c5         0       110         0        1         1  [k] try_to_wake_up             [kernel.kallsyms]  try_to_wake_up+85               0
+    0.00%    0.00%    1.67%    0.00%    0.00%   0x18     0       1  0xffffffffa9c281cf         0         0         0        1         1  [k] futex_wait_queue           [kernel.kallsyms]  futex_wait_queue+111            0
+    0.00%    0.00%    1.67%    0.00%    0.00%   0x28     0       1  0xffffffffa9b62a2a         0         0       154        5         3  [k] wake_up_q                  [kernel.kallsyms]  wake_up_q+90                    0
+    0.00%   71.43%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b62481         0       105        77        6         5  [k] try_to_wake_up             [kernel.kallsyms]  try_to_wake_up+273              0
+    0.00%    0.00%    1.67%    0.00%    0.00%   0x38     0       1  0xffffffffaa24b5d3         0         0         0        1         1  [k] llist_add_batch            [kernel.kallsyms]  llist_add_batch+3               0
+
+  ----------------------------------------------------------------------
+     10        0        7        1        0        0  0xffff8e060c3b4c00
+  ----------------------------------------------------------------------
+    0.00%   71.43%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       163         0        5         3  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+217   0
+    0.00%   28.57%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0       161       145        4         3  [k] available_idle_cpu   [kernel.kallsyms]  available_idle_cpu+76     0
+    0.00%    0.00%  100.00%    0.00%    0.00%    0xc     0       1  0xffffffffa9b7254e         0         0         0        1         1  [k] dequeue_entity       [kernel.kallsyms]  dequeue_entity+974        0
+
+  ----------------------------------------------------------------------
+     11        0        5        0        0        0  0xffff8e02c0e25280
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffa9b5c108         0       123         0        5         4  [k] call_function_single_prep_  [kernel.kallsyms]  call_function_single_prep_ipi+   0
+
+  ----------------------------------------------------------------------
+     12        0        5        5        0        0  0xffff8e060c535a00
+  ----------------------------------------------------------------------
+    0.00%   40.00%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac31702         0       118         0        2         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%   60.00%    0.00%    0.00%    0.00%    0x8     0       1  0xffffffffaac316be         0       126         0        3         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.00%  100.00%    0.00%    0.00%    0xc     0       1  0xffffffffaac31548         0         0         0        5         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+
+  ----------------------------------------------------------------------
+     13        0        4        0        0        0  0xffff8e034a8e3280
+  ----------------------------------------------------------------------
+    0.00%   75.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b53aef         0        99         0        3         1  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+271   0
+    0.00%   25.00%    0.00%    0.00%    0.00%   0x31     0       1  0xffffffffa9b9e95d         0       127         0        1         1  [k] psi_task_switch      [kernel.kallsyms]  psi_task_switch+301       0
+
+  ----------------------------------------------------------------------
+     14        0        3        0        0        0  0xffff8e034a8e2980
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b6245b         0       121         0        3         3  [k] try_to_wake_up  [kernel.kallsyms]  try_to_wake_up+235   0
+
+  ----------------------------------------------------------------------
+     15        0        3        0        0        0  0xffff8e034a8e2bc0
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b5585c         0       164       179        4         4  [k] select_task_rq  [kernel.kallsyms]  select_task_rq+140   0
+
+  ----------------------------------------------------------------------
+     16        0        3        0        0        0  0xffff8e034a8e3140
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b557e5         0       131         0        3         3  [k] select_task_rq  [kernel.kallsyms]  select_task_rq+21   0
+
+  ----------------------------------------------------------------------
+     17        0        3        0        0        0  0xffff8e03679a5500
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b5585c         0       117         0        3         3  [k] select_task_rq  [kernel.kallsyms]  select_task_rq+140   0
+
+  ----------------------------------------------------------------------
+     18        0        3        1        0        0  0xffff8e03679a5a80
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b557e5         0       126         0        3         3  [k] select_task_rq     [kernel.kallsyms]  select_task_rq+21      0
+    0.00%    0.00%  100.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9bdbb2e         0         0         0        1         1  [k] __rcu_read_unlock  [kernel.kallsyms]  __rcu_read_unlock+14   0
+
+  ----------------------------------------------------------------------
+     19        0        3        3        0        0  0xffff8e060c034c00
+  ----------------------------------------------------------------------
+    0.00%    0.00%   66.67%    0.00%    0.00%    0x0     0       1  0xffffffffaac311f3         0         0         0        2         1  [k] _raw_spin_lock       [kernel.kallsyms]  _raw_spin_lock+19         0
+    0.00%   66.67%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       110         0        2         2  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+217   0
+    0.00%   33.33%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0        99         0        1         1  [k] available_idle_cpu   [kernel.kallsyms]  available_idle_cpu+76     0
+    0.00%    0.00%   33.33%    0.00%    0.00%    0xc     0       1  0xffffffffa9b7254e         0         0        60        2         1  [k] dequeue_entity       [kernel.kallsyms]  dequeue_entity+974        0
+
+  ----------------------------------------------------------------------
+     20        0        3        0        0        0  0xffff8e060c035600
+  ----------------------------------------------------------------------
+    0.00%   66.67%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7b9         0       144       100        3         2  [k] available_idle_cpu          [kernel.kallsyms]  available_idle_cpu+41            0
+    0.00%   33.33%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5c100         0       140         0        1         1  [k] call_function_single_prep_  [kernel.kallsyms]  call_function_single_prep_ipi+   0
+
+  ----------------------------------------------------------------------
+     21        0        3        0        0        0  0xffff8e060c035a00
+  ----------------------------------------------------------------------
+    0.00%   33.33%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac31702         0       111         0        1         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%   66.67%    0.00%    0.00%    0.00%    0x8     0       1  0xffffffffaac316be         0       126         0        2         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+
+  ----------------------------------------------------------------------
+     22        0        3        1        0        0  0xffff8e060c134c00
+  ----------------------------------------------------------------------
+    0.00%    0.00%  100.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac311f3         0         0         0        1         1  [k] _raw_spin_lock       [kernel.kallsyms]  _raw_spin_lock+19         0
+    0.00%   66.67%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0       148         0        2         2  [k] available_idle_cpu   [kernel.kallsyms]  available_idle_cpu+76     0
+    0.00%   33.33%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       120         0        1         1  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+217   0
+
+  ----------------------------------------------------------------------
+     23        0        3        4        0        0  0xffff8e060c4b5a00
+  ----------------------------------------------------------------------
+    0.00%   33.33%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac31702         0       106       148        2         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%   66.67%    0.00%    0.00%    0.00%    0x8     0       1  0xffffffffaac316be         0       114         0        2         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+    0.00%    0.00%  100.00%    0.00%    0.00%    0xc     0       1  0xffffffffaac31548         0         0         0        4         1  [k] native_queued_spin_lock_sl  [kernel.kallsyms]  native_queued_spin_lock_slowpa   0
+
+  ----------------------------------------------------------------------
+     24        0        3        0        0        0  0xffff8e060c535e80
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffaa24b5d0         0       129         0        3         2  [k] llist_add_batch  [kernel.kallsyms]  llist_add_batch+0   0
+
+  ----------------------------------------------------------------------
+     25        0        3        2        0        0  0xffff8e060c5b4c00
+  ----------------------------------------------------------------------
+    0.00%    0.00%  100.00%    0.00%    0.00%    0x0     0       1  0xffffffffaac311f3         0         0       264        3         1  [k] _raw_spin_lock       [kernel.kallsyms]  _raw_spin_lock+19         0
+    0.00%   66.67%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       136         0        2         2  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+217   0
+    0.00%   33.33%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0        99        86        4         3  [k] available_idle_cpu   [kernel.kallsyms]  available_idle_cpu+76     0
+
+  ----------------------------------------------------------------------
+     26        0        2        0        0        0      0x584b9e710280
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x20     0       1  0xffffffffaaba2f66         0       113         0        2         2  [k] __get_user_nocheck_4  [kernel.kallsyms]  __get_user_nocheck_4+6   0
+
+  ----------------------------------------------------------------------
+     27        0        2        0        0        0  0xffff8e02c5c5d500
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b5585c         0       141         0        2         2  [k] select_task_rq  [kernel.kallsyms]  select_task_rq+140   0
+
+  ----------------------------------------------------------------------
+     28        0        2        0        0        0  0xffff8e031a0b0280
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffa9b5585c         0       112        95        3         3  [k] select_task_rq  [kernel.kallsyms]  select_task_rq+140   0
+
+  ----------------------------------------------------------------------
+     29        0        2        0        0        0  0xffff8e060c034c40
+  ----------------------------------------------------------------------
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7e5         0       141         0        1         1  [k] available_idle_cpu  [kernel.kallsyms]  available_idle_cpu+85   0
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x30     0       1  0xffffffffaac27d64         0       133         0        1         1  [k] __schedule          [kernel.kallsyms]  __schedule+340          0
+
+  ----------------------------------------------------------------------
+     30        0        2        0        2        0  0xffff8e060c3a1800
+  ----------------------------------------------------------------------
+    0.00%    0.00%    0.00%  100.00%    0.00%    0x0     0       1  0xffffffffa9b96e8c         0         0        52        3         1  [k] cpuacct_charge       [kernel.kallsyms]  cpuacct_charge+76         0
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x34     0       1  0xffffffffa9b53a82         0       122         0        2         2  [k] ttwu_queue_wakelist  [kernel.kallsyms]  ttwu_queue_wakelist+162   0
+
+  ----------------------------------------------------------------------
+     31        0        2        0        0        0  0xffff8e060c3b4c40
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7e5         0       184       114        5         4  [k] available_idle_cpu  [kernel.kallsyms]  available_idle_cpu+85   0
+
+  ----------------------------------------------------------------------
+     32        0        2        0        0        0  0xffff8e060c3b5600
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7b9         0       152         0        2         1  [k] available_idle_cpu  [kernel.kallsyms]  available_idle_cpu+41   0
+
+  ----------------------------------------------------------------------
+     33        0        2        0        0        0  0xffff8e060c3b5e80
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%    0x0     0       1  0xffffffffaa24b5d0         0       152         0        2         2  [k] llist_add_batch  [kernel.kallsyms]  llist_add_batch+0   0
+
+  ----------------------------------------------------------------------
+     34        0        2        0        0        0  0xffff8e060c4b5600
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7b9         0       147         0        2         2  [k] available_idle_cpu  [kernel.kallsyms]  available_idle_cpu+41   0
+
+  ----------------------------------------------------------------------
+     35        0        2        3        0        0  0xffff8e060c534c00
+  ----------------------------------------------------------------------
+    0.00%    0.00%   66.67%    0.00%    0.00%    0x0     0       1  0xffffffffaac311f3         0         0         0        2         1  [k] _raw_spin_lock           [kernel.kallsyms]  _raw_spin_lock+19             0
+    0.00%   50.00%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b53ab9         0       136       168        2         2  [k] ttwu_queue_wakelist      [kernel.kallsyms]  ttwu_queue_wakelist+217       0
+    0.00%   50.00%    0.00%    0.00%    0.00%    0x4     0       1  0xffffffffa9b5d7dc         0       105        82        3         3  [k] available_idle_cpu       [kernel.kallsyms]  available_idle_cpu+76         0
+    0.00%    0.00%   33.33%    0.00%    0.00%   0x18     0       1  0xffffffffa9b6c346         0         0         0        1         1  [k] update_blocked_averages  [kernel.kallsyms]  update_blocked_averages+150   0
+
+  ----------------------------------------------------------------------
+     36        0        2        0        0        0  0xffff8e060c535600
+  ----------------------------------------------------------------------
+    0.00%  100.00%    0.00%    0.00%    0.00%   0x28     0       1  0xffffffffa9b5d7b9         0       128       115        3         3  [k] available_idle_cpu  [kernel.kallsyms]  available_idle_cpu+41   0
+
+  ----------------------------------------------------------------------
+     37        0        2       47        0        0  0xffffa0b1d52cbb00
+  ----------------------------------------------------------------------
+    0.00%   50.00%    0.00%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c281db         0       116         0        1         1  [k] futex_wait_queue            [kernel.kallsyms]  futex_wait_queue+123             0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9b9e859         0         0         0        1         1  [k] psi_task_switch             [kernel.kallsyms]  psi_task_switch+41               0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c24773         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+291                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c24f50         0         0         0        1         1  [k] __x64_sys_futex             [kernel.kallsyms]  __x64_sys_futex+144              0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c2876c         0         0         0        1         1  [k] futex_wait_setup            [kernel.kallsyms]  futex_wait_setup+28              0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+75                    0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x0   N/A       0  0xffffffffaac1feaa         0         0         0        1         1  [k] syscall_exit_to_user_mode   [kernel.kallsyms]  syscall_exit_to_user_mode+74     0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x4   N/A       0  0xffffffffa9b9e971         0         0         0        1         1  [k] psi_task_switch             [kernel.kallsyms]  psi_task_switch+321              0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x4   N/A       0  0xffffffffa9c28a63         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+51                    0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9b75fd7         0         0         0        1         1  [k] __update_idle_core          [kernel.kallsyms]  __update_idle_core+39            0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c22fda         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+26                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c24773         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+291                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c247a0         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+336                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c27c3b         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+11                    0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c24675         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+37                      0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c27d04         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+212                   0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c28796         0         0         0        1         1  [k] futex_wait_setup            [kernel.kallsyms]  futex_wait_setup+70              0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x10   N/A       0  0xffffffffaac1feaa         0         0         0        1         1  [k] syscall_exit_to_user_mode   [kernel.kallsyms]  syscall_exit_to_user_mode+74     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c22fd8         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+24                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c22fec         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+44                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c2300a         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+74                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c247a0         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+336                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c22fec         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+44                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c2300a         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+74                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c23018         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+88                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c24840         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+496                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c247a0         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+336                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c24840         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+496                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c27c39         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+9                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c27c74         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+68                    0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x28   N/A       0  0xffffffffaac309c9         0         0         0        1         1  [k] _raw_spin_lock_irqsave      [kernel.kallsyms]  _raw_spin_lock_irqsave+9         0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x2c   N/A       0  0xffffffffa9c27cbc         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+140                   0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c22fd2         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+18                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c2300a         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+74                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c24f40         0         0         0        1         1  [k] __x64_sys_futex             [kernel.kallsyms]  __x64_sys_futex+128              0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c27c39         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+9                     0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c27cb4         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+132                   0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c28771         0         0         0        1         1  [k] futex_wait_setup            [kernel.kallsyms]  futex_wait_setup+33              0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x30   N/A       0  0xffffffffaac1feaa         0         0         0        1         1  [k] syscall_exit_to_user_mode   [kernel.kallsyms]  syscall_exit_to_user_mode+74     0
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x38   N/A       0  0xffffffffaab8f700         0       134         0        1         1  [k] plist_del                   [kernel.kallsyms]  plist_del+0                      0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9b7258f         0         0         0        1         1  [k] dequeue_entity              [kernel.kallsyms]  dequeue_entity+1039              0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c22ff2         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+50                 0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+75                    0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9da2a00         0         0         0        1         1  [k] __perf_event_task_sched_ou  [kernel.kallsyms]  __perf_event_task_sched_out+64   0
+    0.00%    0.00%    2.13%    0.00%    0.00%   0x3c   N/A       0  0xffffffffa9c27cbc         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+140                   0
+
+  ----------------------------------------------------------------------
+     38        0        2       34        0        0  0xffffa0b1d52cbcc0
+  ----------------------------------------------------------------------
+    0.00%   50.00%    0.00%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c27d56         0       107         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+294                   0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c24675         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+37                      0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c24773         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+291                     0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+75                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c23018         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+88                 0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c231a8         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+488                0
+    0.00%    0.00%    5.88%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c24657         0         0         0        2         1  [k] do_futex                    [kernel.kallsyms]  do_futex+7                       0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c24773         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+291                     0
+    0.00%    0.00%    2.94%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c24ee7         0         0         0        1         1  [k] __x64_sys_futex             [kernel.kallsyms]  __x64_sys_futex+39               0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9b6ae3c         0         0         0        1         1  [k] select_task_rq_fair         [kernel.kallsyms]  select_task_rq_fair+620          0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c24675         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+37                      0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c27b15         0         0         0        1         1  [k] futex_wake_mark             [kernel.kallsyms]  futex_wake_mark+5                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c27c6c         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+60                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c28759         0         0         0        1         1  [k] futex_wait_setup            [kernel.kallsyms]  futex_wait_setup+9               0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c28a75         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+69                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x10   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64               [kernel.kallsyms]  do_syscall_64+124                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c21810         0         0         0        1         1  [k] update_vdso_data.constprop  [kernel.kallsyms]  update_vdso_data.constprop.0+0   0
+    0.00%    0.00%    5.88%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c231a4         0         0         0        2         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c24840         0         0         0        1         1  [k] do_futex                    [kernel.kallsyms]  do_futex+496                     0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c2885b         0         0         0        1         1  [k] __futex_wait                [kernel.kallsyms]  __futex_wait+11                  0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c2875e         0         0         0        1         1  [k] futex_wait_setup            [kernel.kallsyms]  futex_wait_setup+14              0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x24   N/A       0  0xffffffffa9c27cbc         0         0         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+140                   0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c231a8         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+488                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x28   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64               [kernel.kallsyms]  do_syscall_64+124                0
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c27d43         0       120         0        1         1  [k] futex_wake                  [kernel.kallsyms]  futex_wake+275                   0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+484                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c28a68         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+56                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+75                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x30   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64               [kernel.kallsyms]  do_syscall_64+124                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c22fdf         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+31                 0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c231a8         0         0         0        1         1  [k] get_futex_key               [kernel.kallsyms]  get_futex_key+488                0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c24ed1         0         0         0        1         1  [k] __x64_sys_futex             [kernel.kallsyms]  __x64_sys_futex+17               0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c28a68         0         0         0        1         1  [k] futex_wait                  [kernel.kallsyms]  futex_wait+56                    0
+    0.00%    0.00%    2.94%    0.00%    0.00%   0x38   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64               [kernel.kallsyms]  do_syscall_64+124                0
+
+  ----------------------------------------------------------------------
+     39        0        2       39        0        0  0xffffa0b1d531bc40
+  ----------------------------------------------------------------------
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c22fda         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+26               0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+484              0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c27c39         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+9                   0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x0   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                 [kernel.kallsyms]  futex_wait+75                  0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x0   N/A       0  0xffffffffaac1feaa         0         0         0        1         1  [k] syscall_exit_to_user_mode  [kernel.kallsyms]  syscall_exit_to_user_mode+74   0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c2300a         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+74               0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c247b8         0         0         0        1         1  [k] do_futex                   [kernel.kallsyms]  do_futex+360                   0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c24f07         0         0         0        1         1  [k] __x64_sys_futex            [kernel.kallsyms]  __x64_sys_futex+71             0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c2876c         0         0         0        1         1  [k] futex_wait_setup           [kernel.kallsyms]  futex_wait_setup+28            0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c288a7         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+87                0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffa9c288f2         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+162               0
+    0.00%    0.00%    2.56%    0.00%    0.00%    0x8   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64              [kernel.kallsyms]  do_syscall_64+124              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c247a0         0         0         0        1         1  [k] do_futex                   [kernel.kallsyms]  do_futex+336                   0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c27cb4         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+132                 0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c288a7         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+87                0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c288f2         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+162               0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffa9c28986         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+310               0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x10   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64              [kernel.kallsyms]  do_syscall_64+124              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c27d8a         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+346                 0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c2888b         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+59                0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x18   N/A       0  0xffffffffa9c28a68         0         0         0        1         1  [k] futex_wait                 [kernel.kallsyms]  futex_wait+56                  0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x1c   N/A       0  0xffffffffa9c23891         0         0         0        1         1  [k] futex_get_value_locked     [kernel.kallsyms]  futex_get_value_locked+33      0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c24675         0         0         0        1         1  [k] do_futex                   [kernel.kallsyms]  do_futex+37                    0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c27cb4         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+132                 0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x20   N/A       0  0xffffffffa9c28a7b         0         0         0        1         1  [k] futex_wait                 [kernel.kallsyms]  futex_wait+75                  0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x20   N/A       0  0xffffffffaac197ec         0         0         0        1         1  [k] do_syscall_64              [kernel.kallsyms]  do_syscall_64+124              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x24   N/A       0  0xffffffffa9c23891         0         0         0        1         1  [k] futex_get_value_locked     [kernel.kallsyms]  futex_get_value_locked+33      0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x24   N/A       0  0xffffffffa9c27cbc         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+140                 0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x28   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+484              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x2c   N/A       0  0xffffffffa9c27cbc         0         0         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+140                 0
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c27d10         0       153         0        1         1  [k] futex_wake                 [kernel.kallsyms]  futex_wake+224                 0
+    0.00%   50.00%    0.00%    0.00%    0.00%   0x30   N/A       0  0xffffffffaab8f700         0       269         0        1         1  [k] plist_del                  [kernel.kallsyms]  plist_del+0                    0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c231a4         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+484              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c231a8         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+488              0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c24675         0         0         0        1         1  [k] do_futex                   [kernel.kallsyms]  do_futex+37                    0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c24840         0         0         0        1         1  [k] do_futex                   [kernel.kallsyms]  do_futex+496                   0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c28759         0         0         0        1         1  [k] futex_wait_setup           [kernel.kallsyms]  futex_wait_setup+9             0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x30   N/A       0  0xffffffffa9c28872         0         0         0        1         1  [k] __futex_wait               [kernel.kallsyms]  __futex_wait+34                0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x34   N/A       0  0xffffffffa9c23891         0         0         0        1         1  [k] futex_get_value_locked     [kernel.kallsyms]  futex_get_value_locked+33      0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c22ff2         0         0         0        1         1  [k] get_futex_key              [kernel.kallsyms]  get_futex_key+50               0
+    0.00%    0.00%    2.56%    0.00%    0.00%   0x38   N/A       0  0xffffffffa9c28796         0         0         0        1         1  [k] futex_wait_setup           [kernel.kallsyms]  futex_wait_setup+70            0

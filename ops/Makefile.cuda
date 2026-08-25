@@ -1,0 +1,91 @@
+# CUDA benchmarks: stage 5.
+#
+# Separate from the CPU Makefile on purpose -- `make -f Makefile.cuda` is the
+# only thing here that requires nvcc and a device, so the CPU ladder stays
+# buildable on a laptop.
+#
+#   make -f Makefile.cuda            build every CUDA benchmark
+#   make -f Makefile.cuda bench      build + run all (conv/gemm/transpose/
+#                                     attention sweep sizes internally),
+#                                     append to CSV
+#   make -f Makefile.cuda bench-gemm run one
+#   ./sweep_dim_ops.sh sm_86          stencil3d + scan (compile-time DIM,
+#                                     original assignment files untouched)
+#
+# Knobs:
+#   ARCH=sm_86     target architecture (sm_70 V100, sm_80 A100, sm_86 A40/3090,
+#                  sm_89 L40S/4090, sm_90 H100). MUST match your device or the
+#                  binary silently JITs and the timings are meaningless.
+
+NVCC      ?= nvcc
+ARCH      ?= sm_80
+# -lineinfo: needed for Nsight Compute to attribute stalls to source lines.
+# -res-usage: prints register/shared usage at compile time, which is how you
+#             catch an occupancy cliff before you ever run the kernel.
+CUDAFLAGS ?= -O3 -std=c++17 -arch=$(ARCH) -lineinfo --resource-usage
+BIN       := bin
+CSV       ?= $(CURDIR)/../results/cuda_results.csv
+
+# NOTE: gemm/transpose/conv2d/conv3d/attention take size as a runtime arg and
+# sweep multiple sizes per run, same as the CPU ops harness. stencil3d and
+# scan are the original assignment files and size a compile-time DIM straight
+# into device code, so they can't be swept at runtime without rewriting their
+# kernels -- use sweep_dim_ops.sh for those instead (rebuilds per DIM value).
+CUDA_OPS := \
+  stencil3d_naive:stencil/3d/cuda/stencil3d_naive.cu \
+  stencil3d_tiled:stencil/3d/cuda/stencil3d_tiled.cu \
+  stencil3d_unrolled:stencil/3d/cuda/stencil3d_unrolled.cu \
+  stencil3d_pinned:stencil/3d/cuda/stencil3d_pinned.cu \
+  conv2d:convolution/2d/conv2d.cu \
+  conv3d:convolution/3d/conv3d.cu \
+  scan:scan/scan.cu \
+  gemm:gemm/gemm.cu \
+  transpose:transpose/transpose.cu \
+  attention:attention/attention_fused.cu
+
+CUDA_NAMES := $(foreach o,$(CUDA_OPS),$(word 1,$(subst :, ,$(o))))
+CUDA_BINS  := $(addprefix $(BIN)/cuda_,$(CUDA_NAMES))
+
+.PHONY: all bench clean check-device $(addprefix bench-,$(CUDA_NAMES))
+
+all: $(CUDA_BINS)
+
+$(BIN):
+	@mkdir -p $(BIN)
+
+check-device:
+	@nvidia-smi --query-gpu=name,compute_cap,memory.total --format=csv,noheader \
+	  || (echo "no CUDA device visible"; exit 1)
+
+define CUDA_RULE
+$(BIN)/cuda_$(1): $(2) ../common/cuda_utils.cuh | $(BIN)
+	$$(NVCC) $$(CUDAFLAGS) $$(if $$(DIM),-DDIM=$$(DIM)) $(2) -o $$@
+
+bench-$(1): $(BIN)/cuda_$(1)
+	@mkdir -p $$(dir $$(CSV))
+	@cd $$(dir $(2)) && BENCH_CSV=$$(CSV) $$(CURDIR)/$$<
+
+# Nsight Compute: the two sections that actually matter for these kernels.
+# SpeedOfLight gives the roofline position (are we bandwidth or compute bound),
+# MemoryWorkloadAnalysis gives the coalescing / sector-per-request numbers that
+# tell you whether a "slow" kernel is slow because of access pattern.
+profile-$(1): $(BIN)/cuda_$(1)
+	ncu --set full --section SpeedOfLight --section MemoryWorkloadAnalysis \
+	    -o ../results/ncu_$(1) $$<
+endef
+
+$(foreach o,$(CUDA_OPS),$(eval $(call CUDA_RULE,$(word 1,$(subst :, ,$(o))),$(word 2,$(subst :, ,$(o))))))
+
+bench: check-device all
+	@mkdir -p $(dir $(CSV))
+	@nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader
+	@for op in $(CUDA_NAMES); do \
+	  echo ""; echo "##### $$op #####"; \
+	  BENCH_CSV=$(CSV) $(BIN)/cuda_$$op || exit 1; \
+	done
+	@echo ""
+	@echo "stencil3d/scan use compile-time DIM, not covered by the loop above -- run:"
+	@echo "  ./sweep_dim_ops.sh $(ARCH)"
+
+clean:
+	rm -rf $(BIN)

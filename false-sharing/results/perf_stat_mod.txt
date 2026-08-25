@@ -1,0 +1,12 @@
+
+ Performance counter stats for './prob2-mod 5 prob2-test2/input' (5 runs):
+
+    1,86,47,53,971      cycles                                                                  ( +-  0.42% )  (66.27%)
+      89,37,95,327      instructions                     #    0.48  insn per cycle              ( +-  0.29% )  (82.87%)
+      22,50,64,356      branches                                                                ( +-  0.17% )  (83.60%)
+         17,38,265      branch-misses                    #    0.77% of all branches             ( +-  0.96% )  (83.15%)
+       3,45,98,498      cache-references                                                        ( +-  1.05% )  (83.65%)
+          8,03,986      cache-misses                     #    2.32% of all cache refs           ( +-  1.25% )  (83.66%)
+
+          0.098596 +- 0.000569 seconds time elapsed  ( +-  0.58% )
+
