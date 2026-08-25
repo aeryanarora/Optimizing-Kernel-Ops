@@ -17,8 +17,8 @@ combinations — implemented 6 independent ways: CPU serial, CPU OpenMP, and
 the **exact same 11,608-point solution set**, verified by set comparison
 across two different machines.
 
-| implementation | points found | matches reference |
-|---|---|---|
+| implementation | points found |
+|---|---|
 | CPU serial (reference) | 11,608 |
 | CPU OpenMP | 11,608 |
 | CUDA naive | 11,608 | 
@@ -57,7 +57,7 @@ would have been the easier, less honest headline.
 ## Every kernel, summarized
 
 | op | best CPU speedup vs scalar | best GPU throughput |
-|---|---|---|---|
+|---|---|---|
 | gemm | **572×** (AVX2+FMA+OpenMP) | 697 GFLOP/s (A40) |
 | conv2d | 16× | 2139 GFLOP/s (A40) |
 | transpose | 20× | 91 GB/s (A40) |
